@@ -1,0 +1,68 @@
+classes:
+- car
+- bus
+- truck
+- motorcycle
+evaluation:
+  conf: 0.001
+  iou: 0.7
+  metrics:
+  - mAP50
+  - mAP50-95
+  - precision_per_class
+  - recall_per_class
+  - AP_per_class
+  - FP_per_class
+  - FN_per_class
+  operating_conf: 0.25
+  workers: 0
+federated:
+  algorithms:
+  - FedAvg
+  - FedProx
+  - SCAFFOLD
+  - FedNova
+  client_num_cpus: 1
+  client_num_gpus: 1.0
+  eval_rounds:
+  - 10
+  - 20
+  fraction_evaluate: 0.0
+  fraction_fit: 1.0
+  keep_last_checkpoints: 2
+  local_epochs: 1
+  num_clients: 1
+  num_rounds: 20
+  proximal_mu: 0.01
+  prune_client_weights: true
+model:
+  image_size: 960
+  name: yolo11s
+  weights: yolo11s.pt
+notes: 'Upper bound for P4t1 @ s5moto 960 px (S21b), seed 42, approved by the author
+  2026-11-01.
+
+  '
+reproducibility:
+  min_seeds: 3
+  seeds:
+  - 42
+  - 123
+  - 2024
+run_class: feasibility
+train:
+  batch_size: 16
+  centralized_close_mosaic: 10
+  centralized_warmup_epochs: 3.0
+  client_run_val: false
+  close_mosaic: 0
+  conf: 0.25
+  deterministic: true
+  device: 0
+  epochs: 100
+  iou: 0.7
+  lr0: 0.01
+  nbs: null
+  optimizer: SGD
+  warmup_epochs: 0.0
+  workers: 2

@@ -1,0 +1,1454 @@
+$ /usr/bin/python3 /kaggle/working/FLOPS/scripts/run_fl_experiment.py --partition /kaggle/tmp/data/partitions/s1b5_bus1_3k_moto_seed42/manifest.yaml --data-yaml-dir /kaggle/tmp/data/partitions/s1b5_bus1_3k_moto_seed42 --run-class feasibility --exp-config /kaggle/working/FLOPS/configs/experiments/convergence_5c_y11s_20r.yaml --seed 42 --mlflow-uri file:///kaggle/working/mlruns --mlflow-experiment S1b-2k-convergence --global-data-yaml /kaggle/tmp/data/bdd100k_yolo/data.yaml --resume --ablation A0c
+/kaggle/working/FLOPS/src/utils/artifacts.py:70: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  save_json({**env, "saved_at": datetime.utcnow().isoformat()}, run_dir / "environment.json")
+/kaggle/working/FLOPS/src/experiments/runner.py:151: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "started": datetime.utcnow().isoformat(),
+2026-10-19 02:25:24 [INFO] src.experiments.runner - Run prepared: A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42 → /kaggle/working/FLOPS/artifacts/runs/A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42
+2026-10-19 02:25:38 [INFO] __main__ - Arm=A0c algorithm=FedAvg mechanism=none rho=1 tau_elig=1 client=YOLOFlowerClient
+2026-10-19 02:25:38 [INFO] __main__ - Global val set: 1 images (shared per §14)
+/usr/local/lib/python3.13/dist-packages/mlflow/utils/pydantic_utils.py:33: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.13/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+  return pydantic_model_validator(mode=mode)(func)
+/usr/local/lib/python3.13/dist-packages/mlflow/gateway/config.py:454: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/
+  class Route(ConfigModel):
+2026/10/19 02:25:44 INFO mlflow.tracking.fluent: Experiment with name 'S1b-2k-convergence' does not exist. Creating a new experiment.
+2026-10-19 02:25:44 [INFO] src.federated.server - MLflow run_id: 1f154f9e1c504672bf2ea1ee3a581d1e
+2026-10-19 02:25:44 [INFO] src.federated.server - --resume given but no checkpoint found; starting from round 1.
+2026-10-19 02:25:44 [INFO] src.federated.server - Ray client_resources={'num_cpus': 1, 'num_gpus': 1.0}; running rounds 1..20 of 20
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.simulation.start_simulation() is deprecated.
+	Instead, use the `flwr run` CLI command to start a local simulation in your Flower app, as shown for example below:
+
+		$ flwr new  # Create a new Flower app from a template
+
+		$ flwr run  # Run the Flower app in Simulation Mode
+
+	Using `start_simulation()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      Starting Flower simulation, config: num_rounds=20, no round_timeout
+2026-10-19 02:25:52,666	INFO worker.py:2024 -- Started a local Ray instance.
+[92mINFO [0m:      Flower VCE: Ray initialized with resources: {'node:172.19.2.2': 1.0, 'node:__internal_head__': 1.0, 'CPU': 4.0, 'memory': 20675445146.0, 'object_store_memory': 8860905062.0, 'GPU': 2.0, 'accelerator_type:T4': 1.0}
+[92mINFO [0m:      Optimize your simulation with Flower VCE: https://flower.ai/docs/framework/how-to-run-simulations.html
+[92mINFO [0m:      Flower VCE: Resources for each Virtual Client: {'num_cpus': 1, 'num_gpus': 1.0}
+[92mINFO [0m:      Flower VCE: Creating VirtualClientEngineActorPool with 2 actors
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Requesting initial parameters from one random client
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m [KDownloading https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11s.pt to 'yolo11s.pt': 100% ━━━━━━━━━━━━ 18.4MB 320.4MB/s 0.1s
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[92mINFO [0m:      Received initial parameters from one random client
+[92mINFO [0m:      Starting evaluation of initial global parameters
+2026-10-19 02:26:06 [INFO] src.federated.server - Round 0 (absolute): centralized eval on /kaggle/working/FLOPS/artifacts/runs/A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42/coco_view/data_coco.yaml started
+/usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+[KDownloading https://ultralytics.com/assets/Arial.ttf to '/root/.config/Ultralytics/Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 79.1MB/s 0.0s
+/usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+2026-10-19 02:29:12 [INFO] src.federated.server - Round 0 (absolute) centralized eval: {'mAP50': 0.3926804796669262, 'mAP50-95': 0.2571353711113187, 'AP50_car': 0.5836131886719806, 'AP_car': 0.3480129696147584, 'precision_car': 0.7893845308408198, 'recall_car': 0.4598239498131276, 'AP50_motorcycle': 0.27260649578343454, 'AP_motorcycle': 0.13242682808804213, 'precision_motorcycle': 0.472828630039832, 'recall_motorcycle': 0.2718538845501306, 'AP50_bus': 0.3790680339540775, 'AP_bus': 0.29764802254725414, 'precision_bus': 0.4693029493358952, 'recall_bus': 0.38761425801032334, 'AP50_truck': 0.335434200258212, 'AP_truck': 0.2504536641952201, 'precision_truck': 0.34179797605439594, 'recall_truck': 0.4200235571260306, 'TP_car': 47254.0, 'FP_car': 12664.0, 'FN_car': 55252.0, 'TP_bus': 546.0, 'FP_bus': 776.0, 'FN_bus': 1051.0, 'TP_truck': 1584.0, 'FP_truck': 3662.0, 'FN_truck': 2661.0, 'TP_motorcycle': 121.0, 'FP_motorcycle': 139.0, 'FN_motorcycle': 331.0}
+[92mINFO [0m:      initial parameters (loss, other metrics): 0.6073195203330738, {'mAP50': 0.3926804796669262, 'mAP50-95': 0.2571353711113187, 'AP50_car': 0.5836131886719806, 'AP_car': 0.3480129696147584, 'precision_car': 0.7893845308408198, 'recall_car': 0.4598239498131276, 'AP50_motorcycle': 0.27260649578343454, 'AP_motorcycle': 0.13242682808804213, 'precision_motorcycle': 0.472828630039832, 'recall_motorcycle': 0.2718538845501306, 'AP50_bus': 0.3790680339540775, 'AP_bus': 0.29764802254725414, 'precision_bus': 0.4693029493358952, 'recall_bus': 0.38761425801032334, 'AP50_truck': 0.335434200258212, 'AP_truck': 0.2504536641952201, 'precision_truck': 0.34179797605439594, 'recall_truck': 0.4200235571260306, 'TP_car': 47254.0, 'FP_car': 12664.0, 'FN_car': 55252.0, 'TP_bus': 546.0, 'FP_bus': 776.0, 'FN_bus': 1051.0, 'TP_truck': 1584.0, 'FP_truck': 3662.0, 'FN_truck': 2661.0, 'TP_motorcycle': 121.0, 'FP_motorcycle': 139.0, 'FN_motorcycle': 331.0}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+[36m(ClientAppActor pid=365)[0m   prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+[36m(ClientAppActor pid=365)[0m /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+[36m(ClientAppActor pid=365)[0m   parse = parser.parseString(pattern)
+[36m(ClientAppActor pid=365)[0m /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+[36m(ClientAppActor pid=365)[0m   parser.resetCache()
+[36m(ClientAppActor pid=365)[0m [KDownloading https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt to 'yolo11n.pt': 100% ━━━━━━━━━━━━ 5.4MB 131.2MB/s 0.0s
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+[36m(ClientAppActor pid=366)[0m   prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+[36m(ClientAppActor pid=366)[0m /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+[36m(ClientAppActor pid=366)[0m   parse = parser.parseString(pattern)
+[36m(ClientAppActor pid=366)[0m /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+[36m(ClientAppActor pid=366)[0m   parser.resetCache()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:31:29 [INFO] src.federated.client - Client C0 round 1 fit complete - metrics: {'metrics/precision(B)': 0.3578103279956922, 'metrics/recall(B)': 0.4182098765432099, 'metrics/mAP50(B)': 0.4077341404514418, 'metrics/mAP50-95(B)': 0.19283451029100548, 'fitness': 0.19283451029100548}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:33:46 [INFO] src.federated.client - Client C1 round 1 fit complete - metrics: {'metrics/precision(B)': 0.8330164985392622, 'metrics/recall(B)': 0.34761150244742645, 'metrics/mAP50(B)': 0.37471540451597735, 'metrics/mAP50-95(B)': 0.2518270259559407, 'fitness': 0.2518270259559407}[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:34:56 [INFO] src.federated.client - Client C3 round 1 fit complete - metrics: {'metrics/precision(B)': 0.9229944229944229, 'metrics/recall(B)': 0.26785714285714285, 'metrics/mAP50(B)': 0.36326515921169306, 'metrics/mAP50-95(B)': 0.2339749900185102, 'fitness': 0.2339749900185102}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+2026-10-19 02:34:57 [INFO] src.federated.server - Round 1 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:37:05 [INFO] src.federated.client - Client C3 round 2 fit complete - metrics: {'metrics/precision(B)': 0.8945668451841291, 'metrics/recall(B)': 0.3125, 'metrics/mAP50(B)': 0.47629643325593096, 'metrics/mAP50-95(B)': 0.2904174843404065, 'fitness': 0.2904174843404065}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:37:07 [INFO] src.federated.client - Client C1 round 2 fit complete - metrics: {'metrics/precision(B)': 0.9003003563463418, 'metrics/recall(B)': 0.4523809523809524, 'metrics/mAP50(B)': 0.4529581053266614, 'metrics/mAP50-95(B)': 0.3091206327828437, 'fitness': 0.3091206327828437}
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:39:16 [INFO] src.federated.client - Client C0 round 2 fit complete - metrics: {'metrics/precision(B)': 0.7214746544700242, 'metrics/recall(B)': 0.3632988146877036, 'metrics/mAP50(B)': 0.44960260072276653, 'metrics/mAP50-95(B)': 0.2348919247990836, 'fitness': 0.2348919247990836}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:39:18 [INFO] src.federated.client - Client C2 round 2 fit complete - metrics: {'metrics/precision(B)': 0.20328168510512112, 'metrics/recall(B)': 0.49415934608025003, 'metrics/mAP50(B)': 0.3409407294382232, 'metrics/mAP50-95(B)': 0.16328143419663493, 'fitness': 0.16328143419663493}
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:40:24 [INFO] src.federated.client - Client C4 round 2 fit complete - metrics: {'metrics/precision(B)': 0.7413291488943804, 'metrics/recall(B)': 0.46649491967065987, 'metrics/mAP50(B)': 0.5347107003129602, 'metrics/mAP50-95(B)': 0.35395024968384653, 'fitness': 0.35395024968384653}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 02:40:25 [INFO] src.federated.server - Round 2 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:42:32 [INFO] src.federated.client - Client C4 round 3 fit complete - metrics: {'metrics/precision(B)': 0.8516172980857863, 'metrics/recall(B)': 0.517195237565608, 'metrics/mAP50(B)': 0.6163580129366356, 'metrics/mAP50-95(B)': 0.4357021714724748, 'fitness': 0.4357021714724748}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:44:42 [INFO] src.federated.client - Client C1 round 3 fit complete - metrics: {'metrics/precision(B)': 0.6288393038022667, 'metrics/recall(B)': 0.4488620963929606, 'metrics/mAP50(B)': 0.5204427937565266, 'metrics/mAP50-95(B)': 0.3267798472518459, 'fitness': 0.3267798472518459}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:45:50 [INFO] src.federated.client - Client C0 round 3 fit complete - metrics: {'metrics/precision(B)': 0.4976211966930639, 'metrics/recall(B)': 0.5350773179056008, 'metrics/mAP50(B)': 0.5450058491945022, 'metrics/mAP50-95(B)': 0.2907322455588007, 'fitness': 0.2907322455588007}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 02:45:51 [INFO] src.federated.server - Round 3 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:48:05 [INFO] src.federated.client - Client C4 round 4 fit complete - metrics: {'metrics/precision(B)': 0.5151645062502287, 'metrics/recall(B)': 0.46428571428571425, 'metrics/mAP50(B)': 0.5072370748808063, 'metrics/mAP50-95(B)': 0.3403788461933592, 'fitness': 0.3403788461933592}
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:48:05 [INFO] src.federated.client - Client C3 round 4 fit complete - metrics: {'metrics/precision(B)': 0.48191253295904457, 'metrics/recall(B)': 0.4929323429323429, 'metrics/mAP50(B)': 0.4879791234227393, 'metrics/mAP50-95(B)': 0.310259770212047, 'fitness': 0.310259770212047}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:50:19 [INFO] src.federated.client - Client C1 round 4 fit complete - metrics: {'metrics/precision(B)': 0.7279551222759245, 'metrics/recall(B)': 0.47380952380952374, 'metrics/mAP50(B)': 0.5188577758170948, 'metrics/mAP50-95(B)': 0.3230977697592036, 'fitness': 0.3230977697592036}
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:50:19 [INFO] src.federated.client - Client C2 round 4 fit complete - metrics: {'metrics/precision(B)': 0.47994185896487923, 'metrics/recall(B)': 0.5854978354978355, 'metrics/mAP50(B)': 0.4544774277117532, 'metrics/mAP50-95(B)': 0.2629747216693087, 'fitness': 0.2629747216693087}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:51:26 [INFO] src.federated.client - Client C0 round 4 fit complete - metrics: {'metrics/precision(B)': 0.47877497717899, 'metrics/recall(B)': 0.481548627645674, 'metrics/mAP50(B)': 0.5032466962132673, 'metrics/mAP50-95(B)': 0.23335103194746556, 'fitness': 0.23335103194746556}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 02:51:27 [INFO] src.federated.server - Round 4 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:53:34 [INFO] src.federated.client - Client C0 round 5 fit complete - metrics: {'metrics/precision(B)': 0.5250375217523097, 'metrics/recall(B)': 0.48533950617283955, 'metrics/mAP50(B)': 0.5081020775621418, 'metrics/mAP50-95(B)': 0.2708817843962139, 'fitness': 0.2708817843962139}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+Timeout (0:30:00)!
+Thread 0x00007d1babfff6c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 363 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/lib/python3.13/threading.py", line 1343 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1bde9a46c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c1a7ff6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c26d146c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c1bfff6c0 (most recent call first):
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1bb56126c0 (most recent call first):
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4f57e6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1088 in print_logs
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4fd7f6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 2446 in listen_error_messages
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1e748b76c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 359 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/gc_collect_manager.py", line 29 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1ed2b2c6c0 (most recent call first):
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d2006784140 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 359 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 306 in wait
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 353 in fit_clients
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 234 in fit_round
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 115 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 492 in run_fl
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/legacy_app.py", line 361 in start_simulation
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 399 in run_fl_server
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 503 in main
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 528 in <module>
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:55:45 [INFO] src.federated.client - Client C3 round 5 fit complete - metrics: {'metrics/precision(B)': 0.6104315098891119, 'metrics/recall(B)': 0.5107142857142857, 'metrics/mAP50(B)': 0.5212380547902092, 'metrics/mAP50-95(B)': 0.3228083730310291, 'fitness': 0.3228083730310291}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:56:53 [INFO] src.federated.client - Client C2 round 5 fit complete - metrics: {'metrics/precision(B)': 0.4981851932158825, 'metrics/recall(B)': 0.39049254245332676, 'metrics/mAP50(B)': 0.4571060962941744, 'metrics/mAP50-95(B)': 0.19484028394514208, 'fitness': 0.19484028394514208}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 02:56:53 [INFO] src.federated.server - Round 5 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 02:59:01 [INFO] src.federated.client - Client C2 round 6 fit complete - metrics: {'metrics/precision(B)': 0.762656114294316, 'metrics/recall(B)': 0.524159629232093, 'metrics/mAP50(B)': 0.6245424607791698, 'metrics/mAP50-95(B)': 0.2994260163422359, 'fitness': 0.2994260163422359}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 02:59:04 [INFO] src.federated.client - Client C3 round 6 fit complete - metrics: {'metrics/precision(B)': 0.9087507861844145, 'metrics/recall(B)': 0.32142857142857145, 'metrics/mAP50(B)': 0.43205062767166696, 'metrics/mAP50-95(B)': 0.28527511814234763, 'fitness': 0.28527511814234763}
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:01:11 [INFO] src.federated.client - Client C1 round 6 fit complete - metrics: {'metrics/precision(B)': 0.8379723557039905, 'metrics/recall(B)': 0.3857142857142857, 'metrics/mAP50(B)': 0.521125267303137, 'metrics/mAP50-95(B)': 0.39089183386688986, 'fitness': 0.39089183386688986}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:01:14 [INFO] src.federated.client - Client C4 round 6 fit complete - metrics: {'metrics/precision(B)': 0.7500448663907685, 'metrics/recall(B)': 0.5464316775792185, 'metrics/mAP50(B)': 0.5614055725568811, 'metrics/mAP50-95(B)': 0.3647652736329432, 'fitness': 0.3647652736329432}
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:02:18 [INFO] src.federated.client - Client C0 round 6 fit complete - metrics: {'metrics/precision(B)': 0.6235062276423476, 'metrics/recall(B)': 0.2978395061728395, 'metrics/mAP50(B)': 0.36778404627368433, 'metrics/mAP50-95(B)': 0.20989870428186394, 'fitness': 0.20989870428186394}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:02:18 [INFO] src.federated.server - Round 6 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:04:25 [INFO] src.federated.client - Client C0 round 7 fit complete - metrics: {'metrics/precision(B)': 0.6173453022610312, 'metrics/recall(B)': 0.43904320987654327, 'metrics/mAP50(B)': 0.4583159720918351, 'metrics/mAP50-95(B)': 0.25368574119029597, 'fitness': 0.25368574119029597}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:06:36 [INFO] src.federated.client - Client C3 round 7 fit complete - metrics: {'metrics/precision(B)': 0.9605351638031376, 'metrics/recall(B)': 0.2767857142857143, 'metrics/mAP50(B)': 0.4802283994680492, 'metrics/mAP50-95(B)': 0.32927943716607616, 'fitness': 0.32927943716607616}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:07:44 [INFO] src.federated.client - Client C2 round 7 fit complete - metrics: {'metrics/precision(B)': 0.7594940913364079, 'metrics/recall(B)': 0.5934343434343434, 'metrics/mAP50(B)': 0.5902633180011129, 'metrics/mAP50-95(B)': 0.2861629826299584, 'fitness': 0.2861629826299584}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:07:44 [INFO] src.federated.server - Round 7 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:09:52 [INFO] src.federated.client - Client C2 round 8 fit complete - metrics: {'metrics/precision(B)': 0.8181952764464998, 'metrics/recall(B)': 0.4898824114902285, 'metrics/mAP50(B)': 0.5685302142500617, 'metrics/mAP50-95(B)': 0.2814235731521654, 'fitness': 0.2814235731521654}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:09:55 [INFO] src.federated.client - Client C0 round 8 fit complete - metrics: {'metrics/precision(B)': 0.6270655259894446, 'metrics/recall(B)': 0.35648148148148145, 'metrics/mAP50(B)': 0.3934185064352937, 'metrics/mAP50-95(B)': 0.2167275707761133, 'fitness': 0.2167275707761133}
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:12:01 [INFO] src.federated.client - Client C3 round 8 fit complete - metrics: {'metrics/precision(B)': 0.5341368588330394, 'metrics/recall(B)': 0.49557392213642215, 'metrics/mAP50(B)': 0.5096800045278163, 'metrics/mAP50-95(B)': 0.31955618862471324, 'fitness': 0.31955618862471324}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:12:05 [INFO] src.federated.client - Client C1 round 8 fit complete - metrics: {'metrics/precision(B)': 0.7652559922707453, 'metrics/recall(B)': 0.4061311667441936, 'metrics/mAP50(B)': 0.546605804585058, 'metrics/mAP50-95(B)': 0.3354574129117, 'fitness': 0.3354574129117}
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:13:09 [INFO] src.federated.client - Client C4 round 8 fit complete - metrics: {'metrics/precision(B)': 0.41465160262935347, 'metrics/recall(B)': 0.6845238095238094, 'metrics/mAP50(B)': 0.6100568490854973, 'metrics/mAP50-95(B)': 0.4235366089649874, 'fitness': 0.4235366089649874}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:13:09 [INFO] src.federated.server - Round 8 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:15:17 [INFO] src.federated.client - Client C4 round 9 fit complete - metrics: {'metrics/precision(B)': 0.4334031122956366, 'metrics/recall(B)': 0.4984395804288277, 'metrics/mAP50(B)': 0.4871147640836919, 'metrics/mAP50-95(B)': 0.3133265950253538, 'fitness': 0.3133265950253538}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:17:28 [INFO] src.federated.client - Client C2 round 9 fit complete - metrics: {'metrics/precision(B)': 0.43886420867945125, 'metrics/recall(B)': 0.4108946608946609, 'metrics/mAP50(B)': 0.4027861996863118, 'metrics/mAP50-95(B)': 0.22103611836942155, 'fitness': 0.22103611836942155}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:18:36 [INFO] src.federated.client - Client C0 round 9 fit complete - metrics: {'metrics/precision(B)': 0.584486817550582, 'metrics/recall(B)': 0.5219654895859716, 'metrics/mAP50(B)': 0.49471216688461256, 'metrics/mAP50-95(B)': 0.29922745344104007, 'fitness': 0.29922745344104007}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:18:37 [INFO] src.federated.server - Round 9 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:20:51 [INFO] src.federated.client - Client C2 round 10 fit complete - metrics: {'metrics/precision(B)': 0.6793066403811837, 'metrics/recall(B)': 0.34070831643647176, 'metrics/mAP50(B)': 0.45148598977704985, 'metrics/mAP50-95(B)': 0.2137279744416896, 'fitness': 0.2137279744416896}
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:20:51 [INFO] src.federated.client - Client C4 round 10 fit complete - metrics: {'metrics/precision(B)': 0.549705603090562, 'metrics/recall(B)': 0.5535714285714285, 'metrics/mAP50(B)': 0.5153292053663571, 'metrics/mAP50-95(B)': 0.3679797567969489, 'fitness': 0.3679797567969489}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:23:05 [INFO] src.federated.client - Client C0 round 10 fit complete - metrics: {'metrics/precision(B)': 0.4433888236581869, 'metrics/recall(B)': 0.5933641975308642, 'metrics/mAP50(B)': 0.5373380422376041, 'metrics/mAP50-95(B)': 0.2248348765547537, 'fitness': 0.2248348765547537}
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:23:05 [INFO] src.federated.client - Client C3 round 10 fit complete - metrics: {'metrics/precision(B)': 0.8640969179508733, 'metrics/recall(B)': 0.3349298806195358, 'metrics/mAP50(B)': 0.3955941635994583, 'metrics/mAP50-95(B)': 0.27577602893712183, 'fitness': 0.27577602893712183}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:24:12 [INFO] src.federated.client - Client C1 round 10 fit complete - metrics: {'metrics/precision(B)': 0.7744814866320712, 'metrics/recall(B)': 0.3621589040294859, 'metrics/mAP50(B)': 0.421451150692078, 'metrics/mAP50-95(B)': 0.2874332118191782, 'fitness': 0.2874332118191782}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:24:12 [INFO] src.federated.server - Round 10 (absolute): centralized eval on /kaggle/working/FLOPS/artifacts/runs/A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42/coco_view/data_coco.yaml started
+Timeout (0:30:00)!
+Thread 0x00007d1baaffd6c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 363 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/lib/python3.13/threading.py", line 1343 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4f57e6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1088 in print_logs
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4fd7f6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 2446 in listen_error_messages
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1e748b76c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 359 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/gc_collect_manager.py", line 29 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1ed2b2c6c0 (most recent call first):
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d2006784140 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 1040 in synchronize
+  File "/usr/local/lib/python3.13/dist-packages/ultralytics/utils/ops.py", line 69 in time
+  File "/usr/local/lib/python3.13/dist-packages/ultralytics/utils/ops.py", line 59 in __exit__
+  File "/usr/local/lib/python3.13/dist-packages/ultralytics/engine/validator.py", line 211 in __call__
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 116 in decorate_context
+  File "/usr/local/lib/python3.13/dist-packages/ultralytics/engine/model.py", line 612 in val
+  File "/kaggle/working/FLOPS/src/model/yolo_wrapper.py", line 485 in evaluate
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 172 in evaluate_fn
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/strategy/fedavg.py", line 167 in evaluate
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 128 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 492 in run_fl
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/legacy_app.py", line 361 in start_simulation
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 399 in run_fl_server
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 503 in main
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 528 in <module>
+2026-10-19 03:27:17 [INFO] src.federated.server - Round 10 (absolute) centralized eval: {'mAP50': 0.4342453552295446, 'mAP50-95': 0.279341508667172, 'AP50_car': 0.6917903010194291, 'AP_car': 0.41930592208054385, 'precision_car': 0.6444426214627516, 'recall_car': 0.6812089048445945, 'AP50_motorcycle': 0.2339304919042692, 'AP_motorcycle': 0.11244727130783386, 'precision_motorcycle': 0.3252882604150516, 'recall_motorcycle': 0.3230088495575221, 'AP50_bus': 0.394428765218627, 'AP_bus': 0.29818464866762123, 'precision_bus': 0.8940033810443482, 'recall_bus': 0.015848621458570387, 'AP50_truck': 0.41683186277585305, 'AP_truck': 0.287428192612689, 'precision_truck': 0.6826329943839344, 'recall_truck': 0.30908480296626234, 'TP_car': 72434.0, 'FP_car': 35993.0, 'FN_car': 30072.0, 'TP_bus': 19.0, 'FP_bus': 9.0, 'FN_bus': 1578.0, 'TP_truck': 1174.0, 'FP_truck': 750.0, 'FN_truck': 3071.0, 'TP_motorcycle': 138.0, 'FP_motorcycle': 311.0, 'FN_motorcycle': 314.0}
+[92mINFO [0m:      fit progress: (10, 0.5657546447704553, {'mAP50': 0.4342453552295446, 'mAP50-95': 0.279341508667172, 'AP50_car': 0.6917903010194291, 'AP_car': 0.41930592208054385, 'precision_car': 0.6444426214627516, 'recall_car': 0.6812089048445945, 'AP50_motorcycle': 0.2339304919042692, 'AP_motorcycle': 0.11244727130783386, 'precision_motorcycle': 0.3252882604150516, 'recall_motorcycle': 0.3230088495575221, 'AP50_bus': 0.394428765218627, 'AP_bus': 0.29818464866762123, 'precision_bus': 0.8940033810443482, 'recall_bus': 0.015848621458570387, 'AP50_truck': 0.41683186277585305, 'AP_truck': 0.287428192612689, 'precision_truck': 0.6826329943839344, 'recall_truck': 0.30908480296626234, 'TP_car': 72434.0, 'FP_car': 35993.0, 'FN_car': 30072.0, 'TP_bus': 19.0, 'FP_bus': 9.0, 'FN_bus': 1578.0, 'TP_truck': 1174.0, 'FP_truck': 750.0, 'FN_truck': 3071.0, 'TP_motorcycle': 138.0, 'FP_motorcycle': 311.0, 'FN_motorcycle': 314.0}, 3485.1854875029994)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:29:30 [INFO] src.federated.client - Client C0 round 11 fit complete - metrics: {'metrics/precision(B)': 0.4093611177563859, 'metrics/recall(B)': 0.420718801972863, 'metrics/mAP50(B)': 0.3687667928621774, 'metrics/mAP50-95(B)': 0.21617112347570058, 'fitness': 0.21617112347570058}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:31:43 [INFO] src.federated.client - Client C1 round 11 fit complete - metrics: {'metrics/precision(B)': 0.6110825688558664, 'metrics/recall(B)': 0.5481217637834054, 'metrics/mAP50(B)': 0.533666752363413, 'metrics/mAP50-95(B)': 0.3595884825040428, 'fitness': 0.3595884825040428}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:32:50 [INFO] src.federated.client - Client C2 round 11 fit complete - metrics: {'metrics/precision(B)': 0.6172278163782104, 'metrics/recall(B)': 0.6251803751803752, 'metrics/mAP50(B)': 0.5615513773993834, 'metrics/mAP50-95(B)': 0.26513254957964844, 'fitness': 0.26513254957964844}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:32:50 [INFO] src.federated.server - Round 11 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:34:57 [INFO] src.federated.client - Client C2 round 12 fit complete - metrics: {'metrics/precision(B)': 0.6325641954801781, 'metrics/recall(B)': 0.2972582972582973, 'metrics/mAP50(B)': 0.3332971327228613, 'metrics/mAP50-95(B)': 0.1901315037213719, 'fitness': 0.1901315037213719}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:35:00 [INFO] src.federated.client - Client C1 round 12 fit complete - metrics: {'metrics/precision(B)': 0.7899222623561486, 'metrics/recall(B)': 0.5166666666666666, 'metrics/mAP50(B)': 0.5762929873166754, 'metrics/mAP50-95(B)': 0.3257538866916067, 'fitness': 0.3257538866916067}
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:37:11 [INFO] src.federated.client - Client C4 round 12 fit complete - metrics: {'metrics/precision(B)': 0.7586035936308435, 'metrics/recall(B)': 0.3794763180227412, 'metrics/mAP50(B)': 0.501242170465394, 'metrics/mAP50-95(B)': 0.30336978363957157, 'fitness': 0.30336978363957157}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:37:12 [INFO] src.federated.client - Client C3 round 12 fit complete - metrics: {'metrics/precision(B)': 0.6642231763472546, 'metrics/recall(B)': 0.425, 'metrics/mAP50(B)': 0.5012514926026397, 'metrics/mAP50-95(B)': 0.301755396585185, 'fitness': 0.301755396585185}
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:38:17 [INFO] src.federated.client - Client C0 round 12 fit complete - metrics: {'metrics/precision(B)': 0.4184040672491676, 'metrics/recall(B)': 0.4792592126633819, 'metrics/mAP50(B)': 0.4114805066029657, 'metrics/mAP50-95(B)': 0.23229320064710238, 'fitness': 0.23229320064710238}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:38:17 [INFO] src.federated.server - Round 12 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:40:31 [INFO] src.federated.client - Client C3 round 13 fit complete - metrics: {'metrics/precision(B)': 0.9287394612976008, 'metrics/recall(B)': 0.32233174733174735, 'metrics/mAP50(B)': 0.5611668816167988, 'metrics/mAP50-95(B)': 0.3718101607688622, 'fitness': 0.3718101607688622}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:42:46 [INFO] src.federated.client - Client C1 round 13 fit complete - metrics: {'metrics/precision(B)': 0.5080382698641528, 'metrics/recall(B)': 0.5791687058044808, 'metrics/mAP50(B)': 0.5024986873327608, 'metrics/mAP50-95(B)': 0.2923105359315991, 'fitness': 0.2923105359315991}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:43:53 [INFO] src.federated.client - Client C0 round 13 fit complete - metrics: {'metrics/precision(B)': 0.716153322299863, 'metrics/recall(B)': 0.3715235297025421, 'metrics/mAP50(B)': 0.47272319901109183, 'metrics/mAP50-95(B)': 0.25658393821587255, 'fitness': 0.25658393821587255}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:43:54 [INFO] src.federated.server - Round 13 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:46:01 [INFO] src.federated.client - Client C0 round 14 fit complete - metrics: {'metrics/precision(B)': 0.5861398582145172, 'metrics/recall(B)': 0.4762584822783123, 'metrics/mAP50(B)': 0.48234986744661706, 'metrics/mAP50-95(B)': 0.2425688027164405, 'fitness': 0.2425688027164405}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:46:04 [INFO] src.federated.client - Client C2 round 14 fit complete - metrics: {'metrics/precision(B)': 0.38660663506133935, 'metrics/recall(B)': 0.4967532467532467, 'metrics/mAP50(B)': 0.46680638737042734, 'metrics/mAP50-95(B)': 0.2856637837005525, 'fitness': 0.2856637837005525}
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:48:13 [INFO] src.federated.client - Client C4 round 14 fit complete - metrics: {'metrics/precision(B)': 0.47692397239029893, 'metrics/recall(B)': 0.46428571428571425, 'metrics/mAP50(B)': 0.5481184980701889, 'metrics/mAP50-95(B)': 0.36069077972533997, 'fitness': 0.36069077972533997}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:48:15 [INFO] src.federated.client - Client C1 round 14 fit complete - metrics: {'metrics/precision(B)': 0.745199995081821, 'metrics/recall(B)': 0.5023809523809524, 'metrics/mAP50(B)': 0.5100346332416876, 'metrics/mAP50-95(B)': 0.3110210968944257, 'fitness': 0.3110210968944257}
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:49:20 [INFO] src.federated.client - Client C3 round 14 fit complete - metrics: {'metrics/precision(B)': 0.747346007490935, 'metrics/recall(B)': 0.37142857142857144, 'metrics/mAP50(B)': 0.43786187983726943, 'metrics/mAP50-95(B)': 0.27913363112573314, 'fitness': 0.27913363112573314}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:49:20 [INFO] src.federated.server - Round 14 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:51:27 [INFO] src.federated.client - Client C3 round 15 fit complete - metrics: {'metrics/precision(B)': 0.47579803313748625, 'metrics/recall(B)': 0.3733700554551287, 'metrics/mAP50(B)': 0.43958334561572254, 'metrics/mAP50-95(B)': 0.31325457375639326, 'fitness': 0.31325457375639326}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:53:37 [INFO] src.federated.client - Client C4 round 15 fit complete - metrics: {'metrics/precision(B)': 0.499513741213043, 'metrics/recall(B)': 0.4333111781785027, 'metrics/mAP50(B)': 0.44925807541802776, 'metrics/mAP50-95(B)': 0.29827888917085965, 'fitness': 0.29827888917085965}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:54:45 [INFO] src.federated.client - Client C1 round 15 fit complete - metrics: {'metrics/precision(B)': 0.6920572468058527, 'metrics/recall(B)': 0.5899901358331515, 'metrics/mAP50(B)': 0.5875692172978125, 'metrics/mAP50-95(B)': 0.36344020469555777, 'fitness': 0.36344020469555777}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 03:54:46 [INFO] src.federated.server - Round 15 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+Timeout (0:30:00)!
+Thread 0x00007d1bb9dfc6c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 363 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/lib/python3.13/threading.py", line 1343 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1bde9a46c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1bbb5ff6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1babfff6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1bbadfe6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1bba5fd6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 3214 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/client_mode_hook.py", line 134 in wrapper
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4f57e6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1088 in print_logs
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4fd7f6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 2446 in listen_error_messages
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1e748b76c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 359 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/gc_collect_manager.py", line 29 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1ed2b2c6c0 (most recent call first):
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d2006784140 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 359 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 306 in wait
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 353 in fit_clients
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 234 in fit_round
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 115 in fit
+  File "/usr/local/lib/python3.13/dist-packages/flwr/server/server.py", line 492 in run_fl
+  File "/usr/local/lib/python3.13/dist-packages/flwr/simulation/legacy_app.py", line 361 in start_simulation
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 399 in run_fl_server
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 503 in main
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 528 in <module>
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:56:59 [INFO] src.federated.client - Client C2 round 16 fit complete - metrics: {'metrics/precision(B)': 0.6478800358410091, 'metrics/recall(B)': 0.3805916305916306, 'metrics/mAP50(B)': 0.39472104064977054, 'metrics/mAP50-95(B)': 0.19754462871792786, 'fitness': 0.19754462871792786}
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:56:59 [INFO] src.federated.client - Client C0 round 16 fit complete - metrics: {'metrics/precision(B)': 0.6730254264501303, 'metrics/recall(B)': 0.35648148148148145, 'metrics/mAP50(B)': 0.42715112020411733, 'metrics/mAP50-95(B)': 0.23824547334400864, 'fitness': 0.23824547334400864}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 03:59:12 [INFO] src.federated.client - Client C1 round 16 fit complete - metrics: {'metrics/precision(B)': 0.8244707910929402, 'metrics/recall(B)': 0.40952380952380957, 'metrics/mAP50(B)': 0.5281537716498256, 'metrics/mAP50-95(B)': 0.3551082008410766, 'fitness': 0.3551082008410766}
+[36m(ClientAppActor pid=366)[0m 2026-10-19 03:59:12 [INFO] src.federated.client - Client C3 round 16 fit complete - metrics: {'metrics/precision(B)': 0.9448214239880907, 'metrics/recall(B)': 0.3125, 'metrics/mAP50(B)': 0.4644594833852333, 'metrics/mAP50-95(B)': 0.30185147391084516, 'fitness': 0.30185147391084516}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:00:20 [INFO] src.federated.client - Client C4 round 16 fit complete - metrics: {'metrics/precision(B)': 0.3612698236881244, 'metrics/recall(B)': 0.4635404635404636, 'metrics/mAP50(B)': 0.45948959638475767, 'metrics/mAP50-95(B)': 0.2880086003890163, 'fitness': 0.2880086003890163}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 04:00:20 [INFO] src.federated.server - Round 16 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:02:29 [INFO] src.federated.client - Client C4 round 17 fit complete - metrics: {'metrics/precision(B)': 0.4267576102575403, 'metrics/recall(B)': 0.47818850596628376, 'metrics/mAP50(B)': 0.4822898861876199, 'metrics/mAP50-95(B)': 0.2811926854160521, 'fitness': 0.2811926854160521}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:04:39 [INFO] src.federated.client - Client C3 round 17 fit complete - metrics: {'metrics/precision(B)': 0.8332844675096017, 'metrics/recall(B)': 0.3627298131464798, 'metrics/mAP50(B)': 0.46207490131895995, 'metrics/mAP50-95(B)': 0.2811248082668122, 'fitness': 0.2811248082668122}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:05:49 [INFO] src.federated.client - Client C2 round 17 fit complete - metrics: {'metrics/precision(B)': 0.470801188738903, 'metrics/recall(B)': 0.47016497846638333, 'metrics/mAP50(B)': 0.4048562880189705, 'metrics/mAP50-95(B)': 0.22320738536862333, 'fitness': 0.22320738536862333}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 04:05:49 [INFO] src.federated.server - Round 17 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 04:08:03 [INFO] src.federated.client - Client C3 round 18 fit complete - metrics: {'metrics/precision(B)': 0.724380034037138, 'metrics/recall(B)': 0.3883793019209686, 'metrics/mAP50(B)': 0.4602183926674349, 'metrics/mAP50-95(B)': 0.2907550060153764, 'fitness': 0.2907550060153764}
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:08:03 [INFO] src.federated.client - Client C0 round 18 fit complete - metrics: {'metrics/precision(B)': 0.5341526199003729, 'metrics/recall(B)': 0.4637345679012346, 'metrics/mAP50(B)': 0.44678101450461455, 'metrics/mAP50-95(B)': 0.2248068683792893, 'fitness': 0.2248068683792893}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:10:14 [INFO] src.federated.client - Client C2 round 18 fit complete - metrics: {'metrics/precision(B)': 0.5087432035870849, 'metrics/recall(B)': 0.44264069264069267, 'metrics/mAP50(B)': 0.48476904069983134, 'metrics/mAP50-95(B)': 0.25874572537620016, 'fitness': 0.25874572537620016}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 04:10:16 [INFO] src.federated.client - Client C1 round 18 fit complete - metrics: {'metrics/precision(B)': 0.7574689835245763, 'metrics/recall(B)': 0.5119047619047619, 'metrics/mAP50(B)': 0.5340430478310711, 'metrics/mAP50-95(B)': 0.33661423799646717, 'fitness': 0.33661423799646717}
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:11:23 [INFO] src.federated.client - Client C4 round 18 fit complete - metrics: {'metrics/precision(B)': 0.6868692877055854, 'metrics/recall(B)': 0.5476190476190476, 'metrics/mAP50(B)': 0.595506185862894, 'metrics/mAP50-95(B)': 0.3834227860411821, 'fitness': 0.3834227860411821}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 04:11:23 [INFO] src.federated.server - Round 18 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:13:30 [INFO] src.federated.client - Client C4 round 19 fit complete - metrics: {'metrics/precision(B)': 0.7734558788713272, 'metrics/recall(B)': 0.30357142857142855, 'metrics/mAP50(B)': 0.4771853973449718, 'metrics/mAP50-95(B)': 0.3300147770516485, 'fitness': 0.3300147770516485}
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:15:41 [INFO] src.federated.client - Client C0 round 19 fit complete - metrics: {'metrics/precision(B)': 0.446663374195742, 'metrics/recall(B)': 0.45074109335413226, 'metrics/mAP50(B)': 0.38758612723141134, 'metrics/mAP50-95(B)': 0.1814523586621581, 'fitness': 0.1814523586621581}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:16:48 [INFO] src.federated.client - Client C2 round 19 fit complete - metrics: {'metrics/precision(B)': 0.4030659480913001, 'metrics/recall(B)': 0.6341991341991342, 'metrics/mAP50(B)': 0.5752905001231042, 'metrics/mAP50-95(B)': 0.2546092778976106, 'fitness': 0.2546092778976106}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 04:16:49 [INFO] src.federated.server - Round 19 (absolute): eval skipped (eval_rounds=[10, 20])
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 04:19:02 [INFO] src.federated.client - Client C3 round 20 fit complete - metrics: {'metrics/precision(B)': 0.5392701131919085, 'metrics/recall(B)': 0.3625, 'metrics/mAP50(B)': 0.4312949339672763, 'metrics/mAP50-95(B)': 0.26363586321567617, 'fitness': 0.26363586321567617}
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:19:02 [INFO] src.federated.client - Client C0 round 20 fit complete - metrics: {'metrics/precision(B)': 0.852588064144492, 'metrics/recall(B)': 0.36496913580246915, 'metrics/mAP50(B)': 0.5032671833160074, 'metrics/mAP50-95(B)': 0.2584371097212534, 'fitness': 0.2584371097212534}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=365)[0m 
+[36m(ClientAppActor pid=365)[0m         
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=365)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=365)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=365)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m 2026-10-19 04:21:15 [INFO] src.federated.client - Client C2 round 20 fit complete - metrics: {'metrics/precision(B)': 0.5893527888922656, 'metrics/recall(B)': 0.5601689957622161, 'metrics/mAP50(B)': 0.5501307690313434, 'metrics/mAP50-95(B)': 0.30026664073390397, 'fitness': 0.30026664073390397}
+[36m(ClientAppActor pid=365)[0m 2026-10-19 04:21:16 [INFO] src.federated.client - Client C1 round 20 fit complete - metrics: {'metrics/precision(B)': 0.5120898981196604, 'metrics/recall(B)': 0.6377281302036781, 'metrics/mAP50(B)': 0.537419229053243, 'metrics/mAP50-95(B)': 0.36965654065272546, 'fitness': 0.36965654065272546}
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=366)[0m 
+[36m(ClientAppActor pid=366)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=366)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=366)[0m         
+[36m(ClientAppActor pid=365)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=365) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=365)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=366)[0m /usr/lib/python3.13/multiprocessing/popen_fork.py:73: DeprecationWarning: This process (pid=366) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=366)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=366)[0m 2026-10-19 04:22:25 [INFO] src.federated.client - Client C4 round 20 fit complete - metrics: {'metrics/precision(B)': 0.5251272013057728, 'metrics/recall(B)': 0.5255520804301291, 'metrics/mAP50(B)': 0.6156094401429423, 'metrics/mAP50-95(B)': 0.412916418480331, 'fitness': 0.412916418480331}
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+2026-10-19 04:22:26 [INFO] src.federated.server - Round 20 (absolute): centralized eval on /kaggle/working/FLOPS/artifacts/runs/A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42/coco_view/data_coco.yaml started
+2026-10-19 04:25:21 [INFO] src.federated.server - Round 20 (absolute) centralized eval: {'mAP50': 0.41538077166888593, 'mAP50-95': 0.26386335262369165, 'AP50_car': 0.6947522039488216, 'AP_car': 0.4210318922772497, 'precision_car': 0.7170935570016346, 'recall_car': 0.6566737556825942, 'AP50_motorcycle': 0.20426349225681573, 'AP_motorcycle': 0.09664330995242733, 'precision_motorcycle': 0.2794310343445459, 'recall_motorcycle': 0.3252212389380531, 'AP50_bus': 0.3512750429733281, 'AP_bus': 0.25816154113611045, 'precision_bus': 0.986080467492682, 'recall_bus': 0.044360269143763384, 'AP50_truck': 0.4112323474965783, 'AP_truck': 0.27961666712897904, 'precision_truck': 0.6550695821420738, 'recall_truck': 0.32793081491341347, 'TP_car': 71379.0, 'FP_car': 29466.0, 'FN_car': 31127.0, 'TP_bus': 59.0, 'FP_bus': 16.0, 'FN_bus': 1538.0, 'TP_truck': 1323.0, 'FP_truck': 995.0, 'FN_truck': 2922.0, 'TP_motorcycle': 159.0, 'FP_motorcycle': 453.0, 'FN_motorcycle': 293.0}
+2026-10-19 04:25:21 [INFO] src.federated.server - Saved final per-class metrics + params to /kaggle/working/FLOPS/artifacts/runs/A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42
+[92mINFO [0m:      fit progress: (20, 0.584619228331114, {'mAP50': 0.41538077166888593, 'mAP50-95': 0.26386335262369165, 'AP50_car': 0.6947522039488216, 'AP_car': 0.4210318922772497, 'precision_car': 0.7170935570016346, 'recall_car': 0.6566737556825942, 'AP50_motorcycle': 0.20426349225681573, 'AP_motorcycle': 0.09664330995242733, 'precision_motorcycle': 0.2794310343445459, 'recall_motorcycle': 0.3252212389380531, 'AP50_bus': 0.3512750429733281, 'AP_bus': 0.25816154113611045, 'precision_bus': 0.986080467492682, 'recall_bus': 0.044360269143763384, 'AP50_truck': 0.4112323474965783, 'AP_truck': 0.27961666712897904, 'precision_truck': 0.6550695821420738, 'recall_truck': 0.32793081491341347, 'TP_car': 71379.0, 'FP_car': 29466.0, 'FN_car': 31127.0, 'TP_bus': 59.0, 'FP_bus': 16.0, 'FN_bus': 1538.0, 'TP_truck': 1323.0, 'FP_truck': 995.0, 'FN_truck': 2922.0, 'TP_motorcycle': 159.0, 'FP_motorcycle': 453.0, 'FN_motorcycle': 293.0}, 6968.992589498)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 20 round(s) in 6968.99s
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 0.6073195203330738
+[92mINFO [0m:      		round 10: 0.5657546447704553
+[92mINFO [0m:      		round 20: 0.584619228331114
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'AP50_bus': [(0, 0.3790680339540775),
+[92mINFO [0m:      	              (10, 0.394428765218627),
+[92mINFO [0m:      	              (20, 0.3512750429733281)],
+[92mINFO [0m:      	 'AP50_car': [(0, 0.5836131886719806),
+[92mINFO [0m:      	              (10, 0.6917903010194291),
+[92mINFO [0m:      	              (20, 0.6947522039488216)],
+[92mINFO [0m:      	 'AP50_motorcycle': [(0, 0.27260649578343454),
+[92mINFO [0m:      	                     (10, 0.2339304919042692),
+[92mINFO [0m:      	                     (20, 0.20426349225681573)],
+[92mINFO [0m:      	 'AP50_truck': [(0, 0.335434200258212),
+[92mINFO [0m:      	                (10, 0.41683186277585305),
+[92mINFO [0m:      	                (20, 0.4112323474965783)],
+[92mINFO [0m:      	 'AP_bus': [(0, 0.29764802254725414),
+[92mINFO [0m:      	            (10, 0.29818464866762123),
+[92mINFO [0m:      	            (20, 0.25816154113611045)],
+[92mINFO [0m:      	 'AP_car': [(0, 0.3480129696147584),
+[92mINFO [0m:      	            (10, 0.41930592208054385),
+[92mINFO [0m:      	            (20, 0.4210318922772497)],
+[92mINFO [0m:      	 'AP_motorcycle': [(0, 0.13242682808804213),
+[92mINFO [0m:      	                   (10, 0.11244727130783386),
+[92mINFO [0m:      	                   (20, 0.09664330995242733)],
+[92mINFO [0m:      	 'AP_truck': [(0, 0.2504536641952201),
+[92mINFO [0m:      	              (10, 0.287428192612689),
+[92mINFO [0m:      	              (20, 0.27961666712897904)],
+[92mINFO [0m:      	 'FN_bus': [(0, 1051.0), (10, 1578.0), (20, 1538.0)],
+[92mINFO [0m:      	 'FN_car': [(0, 55252.0), (10, 30072.0), (20, 31127.0)],
+[92mINFO [0m:      	 'FN_motorcycle': [(0, 331.0), (10, 314.0), (20, 293.0)],
+[92mINFO [0m:      	 'FN_truck': [(0, 2661.0), (10, 3071.0), (20, 2922.0)],
+[92mINFO [0m:      	 'FP_bus': [(0, 776.0), (10, 9.0), (20, 16.0)],
+[92mINFO [0m:      	 'FP_car': [(0, 12664.0), (10, 35993.0), (20, 29466.0)],
+[92mINFO [0m:      	 'FP_motorcycle': [(0, 139.0), (10, 311.0), (20, 453.0)],
+[92mINFO [0m:      	 'FP_truck': [(0, 3662.0), (10, 750.0), (20, 995.0)],
+[92mINFO [0m:      	 'TP_bus': [(0, 546.0), (10, 19.0), (20, 59.0)],
+[92mINFO [0m:      	 'TP_car': [(0, 47254.0), (10, 72434.0), (20, 71379.0)],
+[92mINFO [0m:      	 'TP_motorcycle': [(0, 121.0), (10, 138.0), (20, 159.0)],
+[92mINFO [0m:      	 'TP_truck': [(0, 1584.0), (10, 1174.0), (20, 1323.0)],
+[92mINFO [0m:      	 'mAP50': [(0, 0.3926804796669262),
+[92mINFO [0m:      	           (10, 0.4342453552295446),
+[92mINFO [0m:      	           (20, 0.41538077166888593)],
+[92mINFO [0m:      	 'mAP50-95': [(0, 0.2571353711113187),
+[92mINFO [0m:      	              (10, 0.279341508667172),
+[92mINFO [0m:      	              (20, 0.26386335262369165)],
+[92mINFO [0m:      	 'precision_bus': [(0, 0.4693029493358952),
+[92mINFO [0m:      	                   (10, 0.8940033810443482),
+[92mINFO [0m:      	                   (20, 0.986080467492682)],
+[92mINFO [0m:      	 'precision_car': [(0, 0.7893845308408198),
+[92mINFO [0m:      	                   (10, 0.6444426214627516),
+[92mINFO [0m:      	                   (20, 0.7170935570016346)],
+[92mINFO [0m:      	 'precision_motorcycle': [(0, 0.472828630039832),
+[92mINFO [0m:      	                          (10, 0.3252882604150516),
+[92mINFO [0m:      	                          (20, 0.2794310343445459)],
+[92mINFO [0m:      	 'precision_truck': [(0, 0.34179797605439594),
+[92mINFO [0m:      	                     (10, 0.6826329943839344),
+[92mINFO [0m:      	                     (20, 0.6550695821420738)],
+[92mINFO [0m:      	 'recall_bus': [(0, 0.38761425801032334),
+[92mINFO [0m:      	                (10, 0.015848621458570387),
+[92mINFO [0m:      	                (20, 0.044360269143763384)],
+[92mINFO [0m:      	 'recall_car': [(0, 0.4598239498131276),
+[92mINFO [0m:      	                (10, 0.6812089048445945),
+[92mINFO [0m:      	                (20, 0.6566737556825942)],
+[92mINFO [0m:      	 'recall_motorcycle': [(0, 0.2718538845501306),
+[92mINFO [0m:      	                       (10, 0.3230088495575221),
+[92mINFO [0m:      	                       (20, 0.3252212389380531)],
+[92mINFO [0m:      	 'recall_truck': [(0, 0.4200235571260306),
+[92mINFO [0m:      	                  (10, 0.30908480296626234),
+[92mINFO [0m:      	                  (20, 0.32793081491341347)]}
+[92mINFO [0m:      
+2026-10-19 04:25:21 [INFO] src.federated.server - FL run complete. Artifacts in /kaggle/working/FLOPS/artifacts/runs/A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42
+2026-10-19 04:25:21 [INFO] src.experiments.runner - Run A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42 artifact check passed.
+2026-10-19 04:25:21 [INFO] __main__ - FL run complete: arm=A0c / seed=42 / A0c_feasibility_seed42_s1b5_bus1_3k_moto_seed42
+Timeout (0:30:00)!
+Thread 0x00007d1bb9dfc6c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 363 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/lib/python3.13/threading.py", line 1343 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4f57e6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 1088 in print_logs
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1c4fd7f6c0 (most recent call first):
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/worker.py", line 2446 in listen_error_messages
+  File "/usr/lib/python3.13/threading.py", line 995 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d1e748b76c0 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 359 in wait
+  File "/usr/lib/python3.13/threading.py", line 660 in wait
+  File "/usr/local/lib/python3.13/dist-packages/ray/_private/gc_collect_manager.py", line 29 in run
+  File "/usr/lib/python3.13/threading.py", line 1044 in _bootstrap_inner
+  File "/usr/lib/python3.13/threading.py", line 1015 in _bootstrap
+
+Thread 0x00007d2006784140 (most recent call first):
+  File "/usr/lib/python3.13/threading.py", line 1543 in _shutdown

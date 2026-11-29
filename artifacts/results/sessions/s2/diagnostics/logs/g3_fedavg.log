@@ -1,0 +1,800 @@
+$ /usr/bin/python3 /kaggle/working/FLOPS/scripts/run_fl_experiment.py --partition /kaggle/tmp/data/partitions/s0_iid_seed42/manifest.yaml --algorithm FedAvg --data-yaml-dir /kaggle/tmp/data/partitions/s0_iid_seed42 --run-class feasibility --exp-config /kaggle/working/FLOPS/configs/experiments/feasibility.yaml --seed 42 --mlflow-uri file:///kaggle/working/mlruns --mlflow-experiment G3-FedAvg-S0 --global-data-yaml /kaggle/tmp/data/bdd100k_yolo/data.yaml
+/kaggle/working/FLOPS/src/utils/artifacts.py:70: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  save_json({**env, "saved_at": datetime.utcnow().isoformat()}, run_dir / "environment.json")
+/kaggle/working/FLOPS/src/experiments/runner.py:151: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "started": datetime.utcnow().isoformat(),
+2026-10-03 06:14:44 [INFO] src.experiments.runner - Run prepared: FedAvg_feasibility_seed42_s0_iid_seed42 → /kaggle/working/FLOPS/artifacts/runs/FedAvg_feasibility_seed42_s0_iid_seed42
+2026-10-03 06:14:45 [INFO] __main__ - Arm=FedAvg algorithm=FedAvg mechanism=none rho=1 tau_elig=1 client=YOLOFlowerClient
+2026-10-03 06:14:45 [INFO] __main__ - Global val set: 9905 images (shared per §14)
+/usr/local/lib/python3.12/dist-packages/mlflow/utils/pydantic_utils.py:33: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+  return pydantic_model_validator(mode=mode)(func)
+/usr/local/lib/python3.12/dist-packages/mlflow/gateway/config.py:454: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  class Route(ConfigModel):
+2026/10/03 06:14:48 INFO mlflow.tracking.fluent: Experiment with name 'G3-FedAvg-S0' does not exist. Creating a new experiment.
+2026-10-03 06:14:48 [INFO] src.federated.server - MLflow run_id: 0f80b6c20429418bbb53c72bd58d43c0
+2026-10-03 06:14:48 [INFO] src.federated.server - Ray client_resources={'num_cpus': 1, 'num_gpus': 1.0}; running rounds 1..5 of 5
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.simulation.start_simulation() is deprecated.
+	Instead, use the `flwr run` CLI command to start a local simulation in your Flower app, as shown for example below:
+
+		$ flwr new  # Create a new Flower app from a template
+
+		$ flwr run  # Run the Flower app in Simulation Mode
+
+	Using `start_simulation()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      Starting Flower simulation, config: num_rounds=5, no round_timeout
+2026-10-03 06:14:56,770	INFO worker.py:2012 -- Started a local Ray instance.
+/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py:2051: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+[92mINFO [0m:      Flower VCE: Ray initialized with resources: {'node:172.19.2.2': 1.0, 'node:__internal_head__': 1.0, 'CPU': 4.0, 'object_store_memory': 9108396441.0, 'memory': 21252925031.0, 'GPU': 2.0, 'accelerator_type:T4': 1.0}
+[92mINFO [0m:      Optimize your simulation with Flower VCE: https://flower.ai/docs/framework/how-to-run-simulations.html
+[92mINFO [0m:      Flower VCE: Resources for each Virtual Client: {'num_cpus': 1, 'num_gpus': 1.0}
+[92mINFO [0m:      Flower VCE: Creating VirtualClientEngineActorPool with 2 actors
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Requesting initial parameters from one random client
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.[92mINFO [0m:      Received initial parameters from one random client
+[92mINFO [0m:      Starting evaluation of initial global parameters
+
+/usr/local/lib/python3.12/dist-packages/torch/random.py:187: UserWarning: CUDA reports that you have 2 available devices, and you have used fork_rng without explicitly specifying which devices are being used. For safety, we initialize *every* CUDA device by default, which can be quite slow if you have a lot of CUDAs. If you know that you are only making use of a few CUDA devices, set the environment variable CUDA_VISIBLE_DEVICES or the 'devices' keyword argument of fork_rng with the set of devices you are actually using. For example, if you are using CPU only, set device.upper()_VISIBLE_DEVICES= or devices=[]; if you are using device 0 only, set CUDA_VISIBLE_DEVICES=0 or devices=[0].  To initialize all devices and suppress this warning, set the 'devices' keyword argument to `range(torch.cuda.device_count())`.
+  warnings.warn(message)
+2026-10-03 06:15:06 [INFO] src.federated.server - Round 0 (absolute): centralized eval on /kaggle/tmp/data/bdd100k_yolo/data.yaml started
+/usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/usr/local/lib/python3.12/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+2026-10-03 06:17:25 [INFO] src.federated.server - Round 0 (absolute) centralized eval: {'mAP50': 0.006216548242897127, 'mAP50-95': 0.004030983361998324, 'AP50_car': 0.019143757028473884, 'AP_car': 0.013121035335610107, 'precision_car': 0.016474144100854047, 'recall_car': 0.11070571478742708, 'AP50_bus': 0.0024193415672493623, 'AP_bus': 0.0011322790203287698, 'precision_bus': 0.000742205953905476, 'recall_bus': 0.3944896681277395, 'AP50_truck': 0.003185824828599676, 'AP_truck': 0.0018165790810802894, 'precision_truck': 0.0016493518609329663, 'recall_truck': 0.3248527679623086, 'AP50_motorcycle': 0.0001172695472655868, 'AP_motorcycle': 5.4040010974126024e-05, 'precision_motorcycle': 9.715666008904911e-05, 'recall_motorcycle': 0.12831858407079647, 'TP_car': 0.0, 'FP_car': 0.0, 'FN_car': 102506.0, 'TP_bus': 0.0, 'FP_bus': 0.0, 'FN_bus': 1597.0, 'TP_truck': 0.0, 'FP_truck': 0.0, 'FN_truck': 4245.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}
+[92mINFO [0m:      initial parameters (loss, other metrics): 0.9937834517571029, {'mAP50': 0.006216548242897127, 'mAP50-95': 0.004030983361998324, 'AP50_car': 0.019143757028473884, 'AP_car': 0.013121035335610107, 'precision_car': 0.016474144100854047, 'recall_car': 0.11070571478742708, 'AP50_bus': 0.0024193415672493623, 'AP_bus': 0.0011322790203287698, 'precision_bus': 0.000742205953905476, 'recall_bus': 0.3944896681277395, 'AP50_truck': 0.003185824828599676, 'AP_truck': 0.0018165790810802894, 'precision_truck': 0.0016493518609329663, 'recall_truck': 0.3248527679623086, 'AP50_motorcycle': 0.0001172695472655868, 'AP_motorcycle': 5.4040010974126024e-05, 'precision_motorcycle': 9.715666008904911e-05, 'recall_motorcycle': 0.12831858407079647, 'TP_car': 0.0, 'FP_car': 0.0, 'FN_car': 102506.0, 'TP_bus': 0.0, 'FP_bus': 0.0, 'FN_bus': 1597.0, 'TP_truck': 0.0, 'FP_truck': 0.0, 'FN_truck': 4245.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=406)[0m /usr/local/lib/python3.12/dist-packages/mlflow/utils/pydantic_utils.py:33: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+[36m(ClientAppActor pid=406)[0m   return pydantic_model_validator(mode=mode)(func)
+[36m(ClientAppActor pid=406)[0m /usr/local/lib/python3.12/dist-packages/mlflow/gateway/config.py:454: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+[36m(ClientAppActor pid=406)[0m   class Route(ConfigModel):
+[36m(ClientAppActor pid=406)[0m /usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+[36m(ClientAppActor pid=406)[0m   prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+[36m(ClientAppActor pid=406)[0m /usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+[36m(ClientAppActor pid=406)[0m   parse = parser.parseString(pattern)
+[36m(ClientAppActor pid=406)[0m /usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+[36m(ClientAppActor pid=406)[0m   parser.resetCache()
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m /usr/local/lib/python3.12/dist-packages/mlflow/utils/pydantic_utils.py:33: PydanticDeprecatedSince212: Using `@model_validator` with mode='after' on a classmethod is deprecated. Instead, use an instance method. See the documentation at https://docs.pydantic.dev/2.12/concepts/validators/#model-after-validator. Deprecated in Pydantic V2.12 to be removed in V3.0.
+[36m(ClientAppActor pid=408)[0m   return pydantic_model_validator(mode=mode)(func)
+[36m(ClientAppActor pid=408)[0m /usr/local/lib/python3.12/dist-packages/mlflow/gateway/config.py:454: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+[36m(ClientAppActor pid=408)[0m   class Route(ConfigModel):
+[36m(ClientAppActor pid=408)[0m /usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+[36m(ClientAppActor pid=408)[0m   prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+[36m(ClientAppActor pid=408)[0m /usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+[36m(ClientAppActor pid=408)[0m   parse = parser.parseString(pattern)
+[36m(ClientAppActor pid=408)[0m /usr/local/lib/python3.12/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+[36m(ClientAppActor pid=408)[0m   parser.resetCache()
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:20:04 INFO mlflow.tracking.fluent: Experiment with name '/kaggle/working/FLOPS/artifacts/runs/FedAvg_feasibility_seed42_s0_iid_seed42/clients/C2' does not exist. Creating a new experiment.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:20:04 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:20:04 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:20:04 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m 2026-10-03 06:25:39 [INFO] src.federated.client - Client C2 round 1 fit complete - metrics: {'metrics/precision(B)': 0.6140755938321666, 'metrics/recall(B)': 0.26912924381596065, 'metrics/mAP50(B)': 0.24892724792523999, 'metrics/mAP50-95(B)': 0.1694667284830494, 'fitness': 0.1694667284830494}
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:20:09 INFO mlflow.tracking.fluent: Experiment with name '/kaggle/working/FLOPS/artifacts/runs/FedAvg_feasibility_seed42_s0_iid_seed42/clients/C1' does not exist. Creating a new experiment.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:20:09 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:20:09 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:20:09 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:27:49 INFO mlflow.tracking.fluent: Experiment with name '/kaggle/working/FLOPS/artifacts/runs/FedAvg_feasibility_seed42_s0_iid_seed42/clients/C0' does not exist. Creating a new experiment.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:27:49 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:27:49 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:27:49 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m 2026-10-03 06:33:24 [INFO] src.federated.client - Client C3 round 1 fit complete - metrics: {'metrics/precision(B)': 0.4055894057746971, 'metrics/recall(B)': 0.5586098192685656, 'metrics/mAP50(B)': 0.5832966223097552, 'metrics/mAP50-95(B)': 0.36417297599725335, 'fitness': 0.36417297599725335}[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+2026-10-03 06:33:26 [INFO] src.federated.server - Round 1 (absolute): centralized eval on /kaggle/tmp/data/bdd100k_yolo/data.yaml started
+2026-10-03 06:37:01 [INFO] src.federated.server - Round 1 (absolute) centralized eval: {'mAP50': 0.2706962278425518, 'mAP50-95': 0.1710806965756984, 'AP50_car': 0.6247259316497498, 'AP_car': 0.3716618307180145, 'precision_car': 0.5967468651528479, 'recall_car': 0.6122568435018438, 'AP50_bus': 0.16440897622734504, 'AP_bus': 0.11799030058095086, 'precision_bus': 0.308386332585558, 'recall_bus': 0.24420788979336255, 'AP50_truck': 0.2924118197693262, 'AP_truck': 0.1942200420448757, 'precision_truck': 0.4517130880263339, 'recall_truck': 0.3309776207302709, 'AP50_motorcycle': 0.0012381837237862982, 'AP_motorcycle': 0.00045061295895248803, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 56157.0, 'FP_car': 16139.0, 'FN_car': 46349.0, 'TP_bus': 123.0, 'FP_bus': 465.0, 'FN_bus': 1474.0, 'TP_truck': 850.0, 'FP_truck': 1358.0, 'FN_truck': 3395.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}
+[92mINFO [0m:      fit progress: (1, 0.7293037721574482, {'mAP50': 0.2706962278425518, 'mAP50-95': 0.1710806965756984, 'AP50_car': 0.6247259316497498, 'AP_car': 0.3716618307180145, 'precision_car': 0.5967468651528479, 'recall_car': 0.6122568435018438, 'AP50_bus': 0.16440897622734504, 'AP_bus': 0.11799030058095086, 'precision_bus': 0.308386332585558, 'recall_bus': 0.24420788979336255, 'AP50_truck': 0.2924118197693262, 'AP_truck': 0.1942200420448757, 'precision_truck': 0.4517130880263339, 'recall_truck': 0.3309776207302709, 'AP50_motorcycle': 0.0012381837237862982, 'AP_motorcycle': 0.00045061295895248803, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 56157.0, 'FP_car': 16139.0, 'FN_car': 46349.0, 'TP_bus': 123.0, 'FP_bus': 465.0, 'FN_bus': 1474.0, 'TP_truck': 850.0, 'FP_truck': 1358.0, 'FN_truck': 3395.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}, 1176.4543040169992)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:27:51 INFO mlflow.tracking.fluent: Experiment with name '/kaggle/working/FLOPS/artifacts/runs/FedAvg_feasibility_seed42_s0_iid_seed42/clients/C3' does not exist. Creating a new experiment.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:27:51 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:27:51 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:27:51 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:39:19 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:39:19 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:39:19 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+Timeout (0:30:00)!
+Thread 0x00007e842de28640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/lib/python3.12/threading.py", line 1431 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e8472f4f640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e84ad17f640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e842d327640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e842cb26640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d88b7640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 1061 in print_logs
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d90b8640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 2452 in listen_error_messages
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d98b9640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/gc_collect_manager.py", line 29 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e873bdc9640 (most recent call first):
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e88645fc480 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 305 in wait
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 353 in fit_clients
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 234 in fit_round
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 115 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 492 in run_fl
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/legacy_app.py", line 361 in start_simulation
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 332 in run_fl_server
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 400 in main
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 419 in <module>
+[36m(ClientAppActor pid=408)[0m 2026-10-03 06:44:53 [INFO] src.federated.client - Client C1 round 2 fit complete - metrics: {'metrics/precision(B)': 0.3184147026371381, 'metrics/recall(B)': 0.4050543119871832, 'metrics/mAP50(B)': 0.4768463427727421, 'metrics/mAP50-95(B)': 0.26418668058687644, 'fitness': 0.26418668058687644}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:39:23 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:39:23 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:39:23 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 2026-10-03 06:45:00 [INFO] src.federated.client - Client C0 round 2 fit complete - metrics: {'metrics/precision(B)': 0.5869055750136831, 'metrics/recall(B)': 0.11776324205419969, 'metrics/mAP50(B)': 0.16998607891380194, 'metrics/mAP50-95(B)': 0.10888985302494845, 'fitness': 0.10888985302494845}
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:47:01 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:47:01 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 06:47:01 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m 2026-10-03 06:52:31 [INFO] src.federated.client - Client C2 round 2 fit complete - metrics: {'metrics/precision(B)': 0.8559866061015486, 'metrics/recall(B)': 0.2596491228070175, 'metrics/mAP50(B)': 0.35392523895138917, 'metrics/mAP50-95(B)': 0.2271558613102745, 'fitness': 0.2271558613102745}
+[36m(ClientAppActor pid=406)[0m 2026-10-03 06:52:37 [INFO] src.federated.client - Client C3 round 2 fit complete - metrics: {'metrics/precision(B)': 0.5188487877818037, 'metrics/recall(B)': 0.5887955182072829, 'metrics/mAP50(B)': 0.5926028801958158, 'metrics/mAP50-95(B)': 0.38008166989639725, 'fitness': 0.38008166989639725}
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+2026-10-03 06:52:38 [INFO] src.federated.server - Round 2 (absolute): centralized eval on /kaggle/tmp/data/bdd100k_yolo/data.yaml started
+2026-10-03 06:58:02 [INFO] src.federated.server - Round 2 (absolute) centralized eval: {'mAP50': 0.29989581324011033, 'mAP50-95': 0.1922046128189348, 'AP50_car': 0.6525613229777343, 'AP_car': 0.38964961176417706, 'precision_car': 0.6128370652680457, 'recall_car': 0.6380894776891108, 'AP50_bus': 0.20985222533429732, 'AP_bus': 0.15293725588672555, 'precision_bus': 0.32835375937622985, 'recall_bus': 0.2636192861615529, 'AP50_truck': 0.33426011078502993, 'AP_truck': 0.22506030764825113, 'precision_truck': 0.4740819936233078, 'recall_truck': 0.36227366377647735, 'AP50_motorcycle': 0.0029095938633798293, 'AP_motorcycle': 0.0011712759765855458, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 64376.0, 'FP_car': 26874.0, 'FN_car': 38130.0, 'TP_bus': 196.0, 'FP_bus': 681.0, 'FN_bus': 1401.0, 'TP_truck': 1063.0, 'FP_truck': 1757.0, 'FN_truck': 3182.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}
+[92mINFO [0m:      fit progress: (2, 0.7001041867598896, {'mAP50': 0.29989581324011033, 'mAP50-95': 0.1922046128189348, 'AP50_car': 0.6525613229777343, 'AP_car': 0.38964961176417706, 'precision_car': 0.6128370652680457, 'recall_car': 0.6380894776891108, 'AP50_bus': 0.20985222533429732, 'AP_bus': 0.15293725588672555, 'precision_bus': 0.32835375937622985, 'recall_bus': 0.2636192861615529, 'AP50_truck': 0.33426011078502993, 'AP_truck': 0.22506030764825113, 'precision_truck': 0.4740819936233078, 'recall_truck': 0.36227366377647735, 'AP50_motorcycle': 0.0029095938633798293, 'AP_motorcycle': 0.0011712759765855458, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 64376.0, 'FP_car': 26874.0, 'FN_car': 38130.0, 'TP_bus': 196.0, 'FP_bus': 681.0, 'FN_bus': 1401.0, 'TP_truck': 1063.0, 'FP_truck': 1757.0, 'FN_truck': 3182.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}, 2436.7834423719996)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:47:04 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:47:04 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 06:47:04 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:00:39 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:00:39 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:00:39 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m 2026-10-03 07:06:12 [INFO] src.federated.client - Client C1 round 3 fit complete - metrics: {'metrics/precision(B)': 0.8229269839520077, 'metrics/recall(B)': 0.7525793887503547, 'metrics/mAP50(B)': 0.8450562394965886, 'metrics/mAP50-95(B)': 0.4351617428396201, 'fitness': 0.4351617428396201}
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:00:40 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:00:40 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:00:40 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:08:20 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:08:20 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:08:20 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=406)[0m 2026-10-03 07:13:38 [INFO] src.federated.client - Client C0 round 3 fit complete - metrics: {'metrics/precision(B)': 0.9093150058843863, 'metrics/recall(B)': 0.13580246913580246, 'metrics/mAP50(B)': 0.1541074532232646, 'metrics/mAP50-95(B)': 0.08877976713040421, 'fitness': 0.08877976713040421}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+2026-10-03 07:13:39 [INFO] src.federated.server - Round 3 (absolute): centralized eval on /kaggle/tmp/data/bdd100k_yolo/data.yaml started
+Timeout (0:30:00)!
+Thread 0x00007e842d327640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/lib/python3.12/threading.py", line 1431 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d88b7640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 1061 in print_logs
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d90b8640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 2452 in listen_error_messages
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d98b9640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/gc_collect_manager.py", line 29 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e873bdc9640 (most recent call first):
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e88645fc480 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ultralytics/models/yolo/detect/val.py", line 74 in preprocess
+  File "/usr/local/lib/python3.12/dist-packages/ultralytics/engine/validator.py", line 208 in __call__
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 116 in decorate_context
+  File "/usr/local/lib/python3.12/dist-packages/ultralytics/engine/model.py", line 612 in val
+  File "/kaggle/working/FLOPS/src/model/yolo_wrapper.py", line 380 in evaluate
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 156 in evaluate_fn
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/strategy/fedavg.py", line 167 in evaluate
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 128 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 492 in run_fl
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/legacy_app.py", line 361 in start_simulation
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 332 in run_fl_server
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 400 in main
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 419 in <module>
+2026-10-03 07:16:35 [INFO] src.federated.server - Round 3 (absolute) centralized eval: {'mAP50': 0.3177542042027408, 'mAP50-95': 0.20590441485534144, 'AP50_car': 0.6650228717044673, 'AP_car': 0.3996332140358173, 'precision_car': 0.6594049688055211, 'recall_car': 0.631221587029052, 'AP50_bus': 0.23567899613775406, 'AP_bus': 0.17490833677155151, 'precision_bus': 0.361725745533093, 'recall_bus': 0.29242329367564185, 'AP50_truck': 0.3640613958927226, 'AP_truck': 0.24648071125817386, 'precision_truck': 0.4534225611677325, 'recall_truck': 0.3938751472320377, 'AP50_motorcycle': 0.006253553076019296, 'AP_motorcycle': 0.0025953973558230418, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 64811.0, 'FP_car': 25106.0, 'FN_car': 37695.0, 'TP_bus': 254.0, 'FP_bus': 803.0, 'FN_bus': 1343.0, 'TP_truck': 1301.0, 'FP_truck': 2054.0, 'FN_truck': 2944.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}
+[92mINFO [0m:      fit progress: (3, 0.6822457957972592, {'mAP50': 0.3177542042027408, 'mAP50-95': 0.20590441485534144, 'AP50_car': 0.6650228717044673, 'AP_car': 0.3996332140358173, 'precision_car': 0.6594049688055211, 'recall_car': 0.631221587029052, 'AP50_bus': 0.23567899613775406, 'AP_bus': 0.17490833677155151, 'precision_bus': 0.361725745533093, 'recall_bus': 0.29242329367564185, 'AP50_truck': 0.3640613958927226, 'AP_truck': 0.24648071125817386, 'precision_truck': 0.4534225611677325, 'recall_truck': 0.3938751472320377, 'AP50_motorcycle': 0.006253553076019296, 'AP_motorcycle': 0.0025953973558230418, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 64811.0, 'FP_car': 25106.0, 'FN_car': 37695.0, 'TP_bus': 254.0, 'FP_bus': 803.0, 'FN_bus': 1343.0, 'TP_truck': 1301.0, 'FP_truck': 2054.0, 'FN_truck': 2944.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}, 3550.5032027960006)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:08:22 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:08:22 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:08:22 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:18:41 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:18:41 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:18:41 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m 2026-10-03 07:24:30 [INFO] src.federated.client - Client C3 round 4 fit complete - metrics: {'metrics/precision(B)': 0.6904826764579229, 'metrics/recall(B)': 0.689495284266526, 'metrics/mAP50(B)': 0.6648008254079459, 'metrics/mAP50-95(B)': 0.4663010615703501, 'fitness': 0.4663010615703501}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:18:43 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:18:43 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:18:43 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 2026-10-03 07:24:35 [INFO] src.federated.client - Client C2 round 4 fit complete - metrics: {'metrics/precision(B)': 0.8937258827282841, 'metrics/recall(B)': 0.27944527099232047, 'metrics/mAP50(B)': 0.6754002826147594, 'metrics/mAP50-95(B)': 0.43679647237657615, 'fitness': 0.43679647237657615}
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:27:32 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:27:32 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:27:32 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:27:37 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:27:37 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:27:37 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m 2026-10-03 07:32:59 [INFO] src.federated.client - Client C1 round 4 fit complete - metrics: {'metrics/precision(B)': 0.46225634848679564, 'metrics/recall(B)': 0.573943661971831, 'metrics/mAP50(B)': 0.6091054000542753, 'metrics/mAP50-95(B)': 0.3121705312019457, 'fitness': 0.3121705312019457}
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+2026-10-03 07:33:02 [INFO] src.federated.server - Round 4 (absolute): centralized eval on /kaggle/tmp/data/bdd100k_yolo/data.yaml started
+2026-10-03 07:36:53 [INFO] src.federated.server - Round 4 (absolute) centralized eval: {'mAP50': 0.34645353646585986, 'mAP50-95': 0.22476747462357075, 'AP50_car': 0.6700071051861567, 'AP_car': 0.40289871033431474, 'precision_car': 0.6438852222601497, 'recall_car': 0.6459621875792636, 'AP50_bus': 0.28620068382240776, 'AP_bus': 0.21493618116372054, 'precision_bus': 0.4170571866715684, 'recall_bus': 0.2886662492172824, 'AP50_truck': 0.3853815420340545, 'AP_truck': 0.2627453509932605, 'precision_truck': 0.47844867031875343, 'recall_truck': 0.3872791519434629, 'AP50_motorcycle': 0.044224814820820316, 'AP_motorcycle': 0.018489656002987256, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 67804.0, 'FP_car': 31539.0, 'FN_car': 34702.0, 'TP_bus': 214.0, 'FP_bus': 806.0, 'FN_bus': 1383.0, 'TP_truck': 1322.0, 'FP_truck': 1981.0, 'FN_truck': 2923.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}
+[92mINFO [0m:      fit progress: (4, 0.6535464635341401, {'mAP50': 0.34645353646585986, 'mAP50-95': 0.22476747462357075, 'AP50_car': 0.6700071051861567, 'AP_car': 0.40289871033431474, 'precision_car': 0.6438852222601497, 'recall_car': 0.6459621875792636, 'AP50_bus': 0.28620068382240776, 'AP_bus': 0.21493618116372054, 'precision_bus': 0.4170571866715684, 'recall_bus': 0.2886662492172824, 'AP50_truck': 0.3853815420340545, 'AP_truck': 0.2627453509932605, 'precision_truck': 0.47844867031875343, 'recall_truck': 0.3872791519434629, 'AP50_motorcycle': 0.044224814820820316, 'AP_motorcycle': 0.018489656002987256, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 67804.0, 'FP_car': 31539.0, 'FN_car': 34702.0, 'TP_bus': 214.0, 'FP_bus': 806.0, 'FN_bus': 1383.0, 'TP_truck': 1322.0, 'FP_truck': 1981.0, 'FN_truck': 2923.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}, 4768.600082548999)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:39:43 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:39:43 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:39:43 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+Timeout (0:30:00)!
+Thread 0x00007e8472f4f640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 359 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/lib/python3.12/threading.py", line 1431 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e842d327640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e842de28640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e8415eff640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e842cb26640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 3223 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 107 in wrapper
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22 in auto_init_wrapper
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 362 in process_unordered_future
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_actor.py", line 394 in get_client_result
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 95 in _submit_job
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/ray_transport/ray_client_proxy.py", line 188 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 372 in fit_client
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59 in run
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 93 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d88b7640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 1061 in print_logs
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d90b8640 (most recent call first):
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 2452 in listen_error_messages
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e86d98b9640 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/gc_collect_manager.py", line 29 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e873bdc9640 (most recent call first):
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 90 in _worker
+  File "/usr/lib/python3.12/threading.py", line 1012 in run
+  File "/usr/lib/python3.12/threading.py", line 1075 in _bootstrap_inner
+  File "/usr/lib/python3.12/threading.py", line 1032 in _bootstrap
+
+Thread 0x00007e88645fc480 (most recent call first):
+  File "/usr/lib/python3.12/threading.py", line 355 in wait
+  File "/usr/lib/python3.12/threading.py", line 655 in wait
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 305 in wait
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 353 in fit_clients
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 234 in fit_round
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 115 in fit
+  File "/usr/local/lib/python3.12/dist-packages/flwr/server/server.py", line 492 in run_fl
+  File "/usr/local/lib/python3.12/dist-packages/flwr/simulation/legacy_app.py", line 361 in start_simulation
+  File "/kaggle/working/FLOPS/src/federated/server.py", line 332 in run_fl_server
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 400 in main
+  File "/kaggle/working/FLOPS/scripts/run_fl_experiment.py", line 419 in <module>
+[36m(ClientAppActor pid=406)[0m 2026-10-03 07:45:05 [INFO] src.federated.client - Client C1 round 5 fit complete - metrics: {'metrics/precision(B)': 0.4957598414787368, 'metrics/recall(B)': 0.8309859154929577, 'metrics/mAP50(B)': 0.5881652031275402, 'metrics/mAP50-95(B)': 0.3253419985103662, 'fitness': 0.3253419985103662}[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=406)[0m 
+[36m(ClientAppActor pid=406)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=406)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=406)[0m         
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:39:46 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:39:46 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:39:46 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=406)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=408)[0m 
+[36m(ClientAppActor pid=408)[0m         
+[36m(ClientAppActor pid=406)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=406) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=406)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   DEPRECATED FEATURE: `client_fn` now expects a signature `def client_fn(context: Context)`.The provided `client_fn` has signature: {'cid': <Parameter "cid: 'str'">}. You can import the `Context` like this: `from flwr.common import Context`
+[36m(ClientAppActor pid=408)[0m             This is a deprecated feature. It will be removed
+[36m(ClientAppActor pid=408)[0m             entirely in future versions of Flower.
+[36m(ClientAppActor pid=408)[0m [93mWARNING [0m:   Deprecation Warning: The `client_fn` function must return an instance of `Client`, but an instance of `NumpyClient` was returned. Please use `NumPyClient.to_client()` method to convert it to `Client`.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:47:51 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:47:51 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=406)[0m 2026/10/03 07:47:51 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.
+[36m(ClientAppActor pid=408)[0m 2026-10-03 07:53:44 [INFO] src.federated.client - Client C3 round 5 fit complete - metrics: {'metrics/precision(B)': 0.6675509963053021, 'metrics/recall(B)': 0.64044841946176, 'metrics/mAP50(B)': 0.6822627919004781, 'metrics/mAP50-95(B)': 0.5004320021037626, 'fitness': 0.5004320021037626}[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+2026-10-03 07:53:44 [INFO] src.federated.server - Round 5 (absolute): centralized eval on /kaggle/tmp/data/bdd100k_yolo/data.yaml started
+2026-10-03 07:57:28 [INFO] src.federated.server - Round 5 (absolute) centralized eval: {'mAP50': 0.3769123601601413, 'mAP50-95': 0.2437995110375689, 'AP50_car': 0.676449121614151, 'AP_car': 0.40721857889707336, 'precision_car': 0.6766965400293194, 'recall_car': 0.6410746687998752, 'AP50_bus': 0.3318491397701358, 'AP_bus': 0.2496886721827034, 'precision_bus': 0.4720887062377524, 'recall_bus': 0.31559173450219163, 'AP50_truck': 0.41222827603949486, 'AP_truck': 0.2827764053196684, 'precision_truck': 0.5014727268952561, 'recall_truck': 0.40353356890459363, 'AP50_motorcycle': 0.0871229032167836, 'AP_motorcycle': 0.035514387750830524, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 68485.0, 'FP_car': 30775.0, 'FN_car': 34021.0, 'TP_bus': 307.0, 'FP_bus': 818.0, 'FN_bus': 1290.0, 'TP_truck': 1450.0, 'FP_truck': 2054.0, 'FN_truck': 2795.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}
+2026-10-03 07:57:28 [INFO] src.federated.server - Saved final per-class metrics + params to /kaggle/working/FLOPS/artifacts/runs/FedAvg_feasibility_seed42_s0_iid_seed42
+[92mINFO [0m:      fit progress: (5, 0.6230876398398587, {'mAP50': 0.3769123601601413, 'mAP50-95': 0.2437995110375689, 'AP50_car': 0.676449121614151, 'AP_car': 0.40721857889707336, 'precision_car': 0.6766965400293194, 'recall_car': 0.6410746687998752, 'AP50_bus': 0.3318491397701358, 'AP_bus': 0.2496886721827034, 'precision_bus': 0.4720887062377524, 'recall_bus': 0.31559173450219163, 'AP50_truck': 0.41222827603949486, 'AP_truck': 0.2827764053196684, 'precision_truck': 0.5014727268952561, 'recall_truck': 0.40353356890459363, 'AP50_motorcycle': 0.0871229032167836, 'AP_motorcycle': 0.035514387750830524, 'precision_motorcycle': 1.0, 'recall_motorcycle': 0.0, 'TP_car': 68485.0, 'FP_car': 30775.0, 'FN_car': 34021.0, 'TP_bus': 307.0, 'FP_bus': 818.0, 'FN_bus': 1290.0, 'TP_truck': 1450.0, 'FP_truck': 2054.0, 'FN_truck': 2795.0, 'TP_motorcycle': 0.0, 'FP_motorcycle': 0.0, 'FN_motorcycle': 452.0}, 6003.608510152999)
+[92mINFO [0m:      configure_evaluate: no clients selected, skipping evaluation
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 5 round(s) in 6003.61s
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 0.9937834517571029
+[92mINFO [0m:      		round 1: 0.7293037721574482
+[92mINFO [0m:      		round 2: 0.7001041867598896
+[92mINFO [0m:      		round 3: 0.6822457957972592
+[92mINFO [0m:      		round 4: 0.6535464635341401
+[92mINFO [0m:      		round 5: 0.6230876398398587
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'AP50_bus': [(0, 0.0024193415672493623),
+[92mINFO [0m:      	              (1, 0.16440897622734504),
+[92mINFO [0m:      	              (2, 0.20985222533429732),
+[92mINFO [0m:      	              (3, 0.23567899613775406),
+[92mINFO [0m:      	              (4, 0.28620068382240776),
+[92mINFO [0m:      	              (5, 0.3318491397701358)],
+[92mINFO [0m:      	 'AP50_car': [(0, 0.019143757028473884),
+[92mINFO [0m:      	              (1, 0.6247259316497498),
+[92mINFO [0m:      	              (2, 0.6525613229777343),
+[92mINFO [0m:      	              (3, 0.6650228717044673),
+[92mINFO [0m:      	              (4, 0.6700071051861567),
+[92mINFO [0m:      	              (5, 0.676449121614151)],
+[92mINFO [0m:      	 'AP50_motorcycle': [(0, 0.0001172695472655868),
+[92mINFO [0m:      	                     (1, 0.0012381837237862982),
+[92mINFO [0m:      	                     (2, 0.0029095938633798293),
+[92mINFO [0m:      	                     (3, 0.006253553076019296),
+[92mINFO [0m:      	                     (4, 0.044224814820820316),
+[92mINFO [0m:      	                     (5, 0.0871229032167836)],
+[92mINFO [0m:      	 'AP50_truck': [(0, 0.003185824828599676),
+[92mINFO [0m:      	                (1, 0.2924118197693262),
+[92mINFO [0m:      	                (2, 0.33426011078502993),
+[92mINFO [0m:      	                (3, 0.3640613958927226),
+[92mINFO [0m:      	                (4, 0.3853815420340545),
+[92mINFO [0m:      	                (5, 0.41222827603949486)],
+[92mINFO [0m:      	 'AP_bus': [(0, 0.0011322790203287698),
+[92mINFO [0m:      	            (1, 0.11799030058095086),
+[92mINFO [0m:      	            (2, 0.15293725588672555),
+[92mINFO [0m:      	            (3, 0.17490833677155151),
+[92mINFO [0m:      	            (4, 0.21493618116372054),
+[92mINFO [0m:      	            (5, 0.2496886721827034)],
+[92mINFO [0m:      	 'AP_car': [(0, 0.013121035335610107),
+[92mINFO [0m:      	            (1, 0.3716618307180145),
+[92mINFO [0m:      	            (2, 0.38964961176417706),
+[92mINFO [0m:      	            (3, 0.3996332140358173),
+[92mINFO [0m:      	            (4, 0.40289871033431474),
+[92mINFO [0m:      	            (5, 0.40721857889707336)],
+[92mINFO [0m:      	 'AP_motorcycle': [(0, 5.4040010974126024e-05),
+[92mINFO [0m:      	                   (1, 0.00045061295895248803),
+[92mINFO [0m:      	                   (2, 0.0011712759765855458),
+[92mINFO [0m:      	                   (3, 0.0025953973558230418),
+[92mINFO [0m:      	                   (4, 0.018489656002987256),
+[92mINFO [0m:      	                   (5, 0.035514387750830524)],
+[92mINFO [0m:      	 'AP_truck': [(0, 0.0018165790810802894),
+[92mINFO [0m:      	              (1, 0.1942200420448757),
+[92mINFO [0m:      	              (2, 0.22506030764825113),
+[92mINFO [0m:      	              (3, 0.24648071125817386),
+[92mINFO [0m:      	              (4, 0.2627453509932605),
+[92mINFO [0m:      	              (5, 0.2827764053196684)],
+[92mINFO [0m:      	 'FN_bus': [(0, 1597.0),
+[92mINFO [0m:      	            (1, 1474.0),
+[92mINFO [0m:      	            (2, 1401.0),
+[92mINFO [0m:      	            (3, 1343.0),
+[92mINFO [0m:      	            (4, 1383.0),
+[92mINFO [0m:      	            (5, 1290.0)],
+[92mINFO [0m:      	 'FN_car': [(0, 102506.0),
+[92mINFO [0m:      	            (1, 46349.0),
+[92mINFO [0m:      	            (2, 38130.0),
+[92mINFO [0m:      	            (3, 37695.0),
+[92mINFO [0m:      	            (4, 34702.0),
+[92mINFO [0m:      	            (5, 34021.0)],
+[92mINFO [0m:      	 'FN_motorcycle': [(0, 452.0),
+[92mINFO [0m:      	                   (1, 452.0),
+[92mINFO [0m:      	                   (2, 452.0),
+[92mINFO [0m:      	                   (3, 452.0),
+[92mINFO [0m:      	                   (4, 452.0),
+[92mINFO [0m:      	                   (5, 452.0)],
+[92mINFO [0m:      	 'FN_truck': [(0, 4245.0),
+[92mINFO [0m:      	              (1, 3395.0),
+[92mINFO [0m:      	              (2, 3182.0),
+[92mINFO [0m:      	              (3, 2944.0),
+[92mINFO [0m:      	              (4, 2923.0),
+[92mINFO [0m:      	              (5, 2795.0)],
+[92mINFO [0m:      	 'FP_bus': [(0, 0.0),
+[92mINFO [0m:      	            (1, 465.0),
+[92mINFO [0m:      	            (2, 681.0),
+[92mINFO [0m:      	            (3, 803.0),
+[92mINFO [0m:      	            (4, 806.0),
+[92mINFO [0m:      	            (5, 818.0)],
+[92mINFO [0m:      	 'FP_car': [(0, 0.0),
+[92mINFO [0m:      	            (1, 16139.0),
+[92mINFO [0m:      	            (2, 26874.0),
+[92mINFO [0m:      	            (3, 25106.0),
+[92mINFO [0m:      	            (4, 31539.0),
+[92mINFO [0m:      	            (5, 30775.0)],
+[92mINFO [0m:      	 'FP_motorcycle': [(0, 0.0), (1, 0.0), (2, 0.0), (3, 0.0), (4, 0.0), (5, 0.0)],
+[92mINFO [0m:      	 'FP_truck': [(0, 0.0),
+[92mINFO [0m:      	              (1, 1358.0),
+[92mINFO [0m:      	              (2, 1757.0),
+[92mINFO [0m:      	              (3, 2054.0),
+[92mINFO [0m:      	              (4, 1981.0),
+[92mINFO [0m:      	              (5, 2054.0)],
+[92mINFO [0m:      	 'TP_bus': [(0, 0.0),
+[92mINFO [0m:      	            (1, 123.0),
+[92mINFO [0m:      	            (2, 196.0),
+[92mINFO [0m:      	            (3, 254.0),
+[92mINFO [0m:      	            (4, 214.0),
+[92mINFO [0m:      	            (5, 307.0)],
+[92mINFO [0m:      	 'TP_car': [(0, 0.0),
+[92mINFO [0m:      	            (1, 56157.0),
+[92mINFO [0m:      	            (2, 64376.0),
+[92mINFO [0m:      	            (3, 64811.0),
+[92mINFO [0m:      	            (4, 67804.0),
+[92mINFO [0m:      	            (5, 68485.0)],
+[92mINFO [0m:      	 'TP_motorcycle': [(0, 0.0), (1, 0.0), (2, 0.0), (3, 0.0), (4, 0.0), (5, 0.0)],
+[92mINFO [0m:      	 'TP_truck': [(0, 0.0),
+[92mINFO [0m:      	              (1, 850.0),
+[92mINFO [0m:      	              (2, 1063.0),
+[92mINFO [0m:      	              (3, 1301.0),
+[92mINFO [0m:      	              (4, 1322.0),
+[92mINFO [0m:      	              (5, 1450.0)],
+[92mINFO [0m:      	 'mAP50': [(0, 0.006216548242897127),
+[92mINFO [0m:      	           (1, 0.2706962278425518),
+[92mINFO [0m:      	           (2, 0.29989581324011033),
+[92mINFO [0m:      	           (3, 0.3177542042027408),
+[92mINFO [0m:      	           (4, 0.34645353646585986),
+[92mINFO [0m:      	           (5, 0.3769123601601413)],
+[92mINFO [0m:      	 'mAP50-95': [(0, 0.004030983361998324),
+[92mINFO [0m:      	              (1, 0.1710806965756984),
+[92mINFO [0m:      	              (2, 0.1922046128189348),
+[92mINFO [0m:      	              (3, 0.20590441485534144),
+[92mINFO [0m:      	              (4, 0.22476747462357075),
+[92mINFO [0m:      	              (5, 0.2437995110375689)],
+[92mINFO [0m:      	 'precision_bus': [(0, 0.000742205953905476),
+[92mINFO [0m:      	                   (1, 0.308386332585558),
+[92mINFO [0m:      	                   (2, 0.32835375937622985),
+[92mINFO [0m:      	                   (3, 0.361725745533093),
+[92mINFO [0m:      	                   (4, 0.4170571866715684),
+[92mINFO [0m:      	                   (5, 0.4720887062377524)],
+[92mINFO [0m:      	 'precision_car': [(0, 0.016474144100854047),
+[92mINFO [0m:      	                   (1, 0.5967468651528479),
+[92mINFO [0m:      	                   (2, 0.6128370652680457),
+[92mINFO [0m:      	                   (3, 0.6594049688055211),
+[92mINFO [0m:      	                   (4, 0.6438852222601497),
+[92mINFO [0m:      	                   (5, 0.6766965400293194)],
+[92mINFO [0m:      	 'precision_motorcycle': [(0, 9.715666008904911e-05),
+[92mINFO [0m:      	                          (1, 1.0),
+[92mINFO [0m:      	                          (2, 1.0),
+[92mINFO [0m:      	                          (3, 1.0),
+[92mINFO [0m:      	                          (4, 1.0),
+[92mINFO [0m:      	                          (5, 1.0)],
+[92mINFO [0m:      	 'precision_truck': [(0, 0.0016493518609329663),
+[92mINFO [0m:      	                     (1, 0.4517130880263339),
+[92mINFO [0m:      	                     (2, 0.4740819936233078),
+[92mINFO [0m:      	                     (3, 0.4534225611677325),
+[92mINFO [0m:      	                     (4, 0.47844867031875343),
+[92mINFO [0m:      	                     (5, 0.5014727268952561)],
+[92mINFO [0m:      	 'recall_bus': [(0, 0.3944896681277395),
+[92mINFO [0m:      	                (1, 0.24420788979336255),
+[92mINFO [0m:      	                (2, 0.2636192861615529),
+[92mINFO [0m:      	                (3, 0.29242329367564185),
+[92mINFO [0m:      	                (4, 0.2886662492172824),
+[92mINFO [0m:      	                (5, 0.31559173450219163)],
+[92mINFO [0m:      	 'recall_car': [(0, 0.11070571478742708),
+[92mINFO [0m:      	                (1, 0.6122568435018438),
+[92mINFO [0m:      	                (2, 0.6380894776891108),
+[92mINFO [0m:      	                (3, 0.631221587029052),
+[92mINFO [0m:      	                (4, 0.6459621875792636),
+[92mINFO [0m:      	                (5, 0.6410746687998752)],
+[92mINFO [0m:      	 'recall_motorcycle': [(0, 0.12831858407079647),
+[92mINFO [0m:      	                       (1, 0.0),
+[92mINFO [0m:      	                       (2, 0.0),
+[92mINFO [0m:      	                       (3, 0.0),
+[92mINFO [0m:      	                       (4, 0.0),
+[92mINFO [0m:      	                       (5, 0.0)],
+[92mINFO [0m:      	 'recall_truck': [(0, 0.3248527679623086),
+[92mINFO [0m:      	                  (1, 0.3309776207302709),
+[92mINFO [0m:      	                  (2, 0.36227366377647735),
+[92mINFO [0m:      	                  (3, 0.3938751472320377),
+[92mINFO [0m:      	                  (4, 0.3872791519434629),
+[92mINFO [0m:      	                  (5, 0.40353356890459363)]}
+[92mINFO [0m:      
+2026-10-03 07:57:28 [INFO] src.federated.server - FL run complete. Artifacts in /kaggle/working/FLOPS/artifacts/runs/FedAvg_feasibility_seed42_s0_iid_seed42
+2026-10-03 07:57:28 [INFO] src.experiments.runner - Run FedAvg_feasibility_seed42_s0_iid_seed42 artifact check passed.
+2026-10-03 07:57:28 [INFO] __main__ - FL run complete: arm=FedAvg / seed=42 / FedAvg_feasibility_seed42_s0_iid_seed42
+[36m(ClientAppActor pid=406)[0m 2026-10-03 07:53:44 [INFO] src.federated.client - Client C2 round 5 fit complete - metrics: {'metrics/precision(B)': 0.9195854808713171, 'metrics/recall(B)': 0.265583262446633, 'metrics/mAP50(B)': 0.7100626943237888, 'metrics/mAP50-95(B)': 0.4478018611601585, 'fitness': 0.4478018611601585}
+[36m(ClientAppActor pid=408)[0m /usr/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=408) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[36m(ClientAppActor pid=408)[0m   self.pid = os.fork()
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:47:53 WARNING mlflow.utils.autologging_utils: MLflow spark autologging is known to be compatible with 3.1.2 <= pyspark <= 3.5.5, but the installed version is 4.0.2. If you encounter errors during autologging, try upgrading / downgrading pyspark to a compatible version, or try upgrading MLflow.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:47:53 WARNING mlflow.spark: With Pyspark >= 3.2, PYSPARK_PIN_THREAD environment variable must be set to false for Spark datasource autologging to work.
+[36m(ClientAppActor pid=408)[0m 2026/10/03 07:47:53 INFO mlflow.tracking.fluent: Autologging successfully enabled for pyspark.

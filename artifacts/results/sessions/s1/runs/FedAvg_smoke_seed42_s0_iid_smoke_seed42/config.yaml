@@ -1,0 +1,58 @@
+classes:
+- car
+- bus
+- truck
+- motorcycle
+evaluation:
+  conf: 0.25
+  iou: 0.7
+  metrics:
+  - mAP50
+  - mAP50-95
+  - precision_per_class
+  - recall_per_class
+  - AP_per_class
+  - FP_per_class
+  - FN_per_class
+  workers: 0
+federated:
+  algorithms:
+  - FedAvg
+  - FedProx
+  - SCAFFOLD
+  - FedNova
+  client_num_cpus: 1
+  client_num_gpus: 1.0
+  fraction_evaluate: 0.0
+  fraction_fit: 1.0
+  keep_last_checkpoints: 2
+  local_epochs: 1
+  num_clients: 4
+  num_rounds: 2
+  prune_client_weights: true
+model:
+  image_size: 640
+  name: yolov8n
+  weights: yolov8n.pt
+notes: Correctness-only run. Not for reporting results.
+reproducibility:
+  min_seeds: 3
+  seeds:
+  - 42
+  - 123
+  - 2024
+run_class: smoke
+train:
+  batch_size: 4
+  client_run_val: false
+  close_mosaic: 0
+  conf: 0.25
+  deterministic: true
+  device: 0
+  epochs: 1
+  iou: 0.7
+  lr0: 0.01
+  nbs: null
+  optimizer: SGD
+  warmup_epochs: 0.0
+  workers: 2
