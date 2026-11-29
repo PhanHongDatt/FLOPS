@@ -419,3 +419,37 @@ R3 showed the default lr0 0.01 baseline is weak. The reference baselines are rer
 - No arm, seed or scenario is added or dropped after the results are seen. Technical failures are re-pushed once and
   logged.
 - P4t1 takes about 10 h per run (not 5.5 h as first noted for s38e/f).
+
+## Result A10 part 2 and A11 interim (s42b, s42c, s43a, s38e, 2026-11-29)
+
+YOLO11m 960, AP50 mean of rounds 10/20. s42b 5.50 h, s42c 5.48 h, s43a 5.04 h, s38e 9.32 h.
+
+| Arm | Seed | Scenario | mAP50 | car | bus | truck | motorcycle | bus recall / precision r20 |
+|---|---|---|---|---|---|---|---|---|
+| A1clr01 | 42 | missing | 0.601 | 0.793 | 0.560 | 0.578 | 0.474 | 0.366 / 0.804 |
+| FedProxclr01 | 42 | missing | 0.600 | 0.793 | 0.565 | 0.579 | 0.465 | 0.379 / 0.780 |
+| A0clr01 | 123 | ideal | 0.597 | 0.797 | 0.562 | 0.568 | 0.461 | 0.520 / 0.616 |
+| P4t1 | 2024 | missing | 0.643 | 0.822 | 0.599 | 0.623 | 0.530 | 0.487 / 0.767 |
+
+**Low-lr reference baselines (seed 42, `s5moto`, single-seed rule 0.03).**
+- A0clr01 / A1clr01 / FedProxclr01: mAP50 0.604 / 0.601 / 0.600, bus 0.569 / 0.560 / 0.565. All differences below
+  0.01: at lr0 0.001 neither class-count weighting nor FedProx changes the result (as at lr0 0.01, s38a/b).
+- Ours − each: mAP50 +0.038 / +0.041 / +0.042, bus +0.033 / +0.042 / +0.037, all above 0.03.
+
+**Bus gap of FedAvg at low lr, 2 seeds.** Ideal − missing bus AP50: seed 42 +0.001, seed 123 +0.003. The seed-123 run
+confirms the A10 part 1 reading: no missing-class bus AP50 loss at lr0 0.001. Bus recall at conf 0.25 drops again
+(0.520 → 0.372): score compression repeats.
+
+**Ours − A0clr01 on `s5moto`, P4t1 3 seeds (42/123/2024), A0clr01 2 seeds (42/123); interim, s43b pending.**
+
+| Metric | d | t95 | Zone |
+|---|---|---|---|
+| mAP50 | +0.040 | 0.009 | Ours higher |
+| car | +0.029 | 0.009 | Ours higher |
+| bus | +0.037 | 0.056 | not supported (df about 1) |
+| truck | +0.043 | 0.001 | Ours higher |
+| motorcycle | +0.050 | 0.008 | Ours higher |
+
+- P4t1 seed 2024 repeats seeds 42/123 within 0.002 on every class (mAP50 0.642 / 0.643 / 0.643).
+- Bus gap P4t1 vs A0clr01, 2 seeds each (42/123): +0.039 vs +0.002. Read in the A11 zone once s38f and s43c give the
+  third seed.
