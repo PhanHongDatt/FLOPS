@@ -10,6 +10,9 @@ Built 2026-11-29: 86 session folders, 105 runs, 13 distinct partition manifests,
 Nothing is filtered: failed, invalid and negative runs are kept, with their registry status next to the numbers
 (CLAUDE.md §16, §20).
 
+Only `summary/` and this README are in git; `sessions/` and `partitions/` are local copies (gitignored), rebuilt by the
+script from `kaggle/output/`.
+
 ## Layout
 
 ```text
