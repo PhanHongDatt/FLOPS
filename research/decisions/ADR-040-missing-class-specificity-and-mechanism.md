@@ -497,3 +497,21 @@ completed inside the 11 h timeout).
 - Ours does not shrink the missing-class gap; its gap is larger (+0.041 vs +0.003), because Ours gains more where
   bus is present on all clients. Criterion §22.1 holds against FedAvg; the mechanism claim (missing-class
   protection) is not supported.
+
+## Observation after A11 (2026-12-01, descriptive, not pre-registered): round 10 vs round 20
+
+Per-seed AP50, YOLO11m 960, from `artifacts/results/summary/round_metrics_all.csv`.
+
+| Arm | Scenario | mAP50 r10 → r20 (seeds 42/123/2024) | bus r10 → r20 |
+|---|---|---|---|
+| A0clr01 (constant lr0 0.001) | missing | 0.615→0.593, 0.612→0.591, 0.612→0.594 | 0.577→0.562, 0.573→0.544, 0.572→0.563 |
+| A0clr01 | ideal | 0.612→0.587, 0.610→0.584, 0.609→0.582 | 0.588→0.552, 0.584→0.540, 0.588→0.557 |
+| P4t1 (cosine 0.01 → 0.0005) | missing | 0.629→0.656, 0.628→0.657, 0.630→0.657 | 0.582→0.622, 0.585→0.618, 0.576→0.621 |
+| P4t1 | ideal | 0.642→0.669, 0.646→0.666, 0.652→0.669 | 0.623→0.652, 0.630→0.654, 0.633→0.655 |
+
+- Every constant-lr arm at lr0 0.001 (A0clr01, A1clr01, FedProxclr01) peaks at round 10 and loses about 0.02 mAP50
+  by round 20; every cosine arm (P4t1, P4noKDt1, A5cLRt1) gains about 0.03 between rounds 10 and 20.
+- At round 10 alone, Ours − A0clr01 (missing) is about +0.016 mAP50 and +0.007 bus; most of the r10/r20 lead comes
+  from round 20, where the cosine schedule has annealed and the constant-lr arm has declined.
+- The pre-registered reading (mean of rounds 10/20) stands. The observation means the lead cannot yet be attributed
+  to KD or RFS: the arm that isolates the schedule (FedAvg + cosine lr, no RFS, no KD) has not been run.
