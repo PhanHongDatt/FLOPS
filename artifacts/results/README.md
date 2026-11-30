@@ -6,7 +6,7 @@ Light result files of every Kaggle session, gathered from `kaggle/output/` by
 python scripts/collect_results.py      # rebuilds this folder; safe to re-run
 ```
 
-Built 2026-11-29: 86 session folders, 105 runs, 13 distinct partition manifests, about 66 MB.
+Built 2026-11-30: 88 session folders, 108 runs, 13 distinct partition manifests, about 66 MB.
 Nothing is filtered: failed, invalid and negative runs are kept, with their registry status next to the numbers
 (CLAUDE.md §16, §20).
 

@@ -453,3 +453,47 @@ confirms the A10 part 1 reading: no missing-class bus AP50 loss at lr0 0.001. Bu
 - P4t1 seed 2024 repeats seeds 42/123 within 0.002 on every class (mAP50 0.642 / 0.643 / 0.643).
 - Bus gap P4t1 vs A0clr01, 2 seeds each (42/123): +0.039 vs +0.002. Read in the A11 zone once s38f and s43c give the
   third seed.
+
+## Result A11 (s43b, s43c, s38f, 2026-11-30): three seeds for Ours and the low-lr FedAvg reference
+
+YOLO11m 960, AP50 mean of rounds 10/20. s43b 5.94 h, s43c 5.77 h, s38f 10.99 h (rounds 10 and 20 evaluated, arm
+completed inside the 11 h timeout).
+
+| Arm | Seed | Scenario | mAP50 | car | bus | truck | motorcycle | bus recall / precision r20 |
+|---|---|---|---|---|---|---|---|---|
+| A0clr01 | 2024 | missing | 0.603 | 0.792 | 0.567 | 0.580 | 0.471 | 0.404 / 0.772 |
+| A0clr01 | 2024 | ideal | 0.596 | 0.797 | 0.573 | 0.563 | 0.449 | 0.535 / 0.609 |
+| P4t1 | 2024 | ideal | 0.661 | 0.823 | 0.644 | 0.641 | 0.535 | 0.579 / 0.703 |
+
+**Ours − A0clr01, 3 seeds per arm (42/123/2024), mean ± sd, Welch t95 (A2/A4 zones).**
+
+| Scenario | Metric | Ours | A0clr01 | d | t95 | Zone |
+|---|---|---|---|---|---|---|
+| missing | mAP50 | 0.643 ± 0.001 | 0.603 ± 0.001 | +0.040 | 0.002 | Ours higher |
+| missing | car | 0.821 ± 0.001 | 0.792 ± 0.001 | +0.029 | 0.002 | Ours higher |
+| missing | bus | 0.601 ± 0.002 | 0.565 ± 0.005 | +0.036 | 0.012 | Ours higher |
+| missing | truck | 0.622 ± 0.001 | 0.579 ± 0.001 | +0.043 | 0.001 | Ours higher |
+| missing | motorcycle | 0.526 ± 0.004 | 0.474 ± 0.003 | +0.052 | 0.008 | Ours higher |
+| ideal | mAP50 | 0.658 ± 0.003 | 0.598 ± 0.002 | +0.060 | 0.006 | Ours higher |
+| ideal | bus | 0.641 ± 0.003 | 0.568 ± 0.006 | +0.073 | 0.012 | Ours higher |
+
+**Missing-class gap, ideal − missing AP50, 3 seeds (42/123/2024).**
+
+| Arm | bus | truck | motorcycle | mAP50 |
+|---|---|---|---|---|
+| A0clr01 | +0.001 / +0.003 / +0.006 (mean +0.003) | −0.012 | −0.017 | −0.005 |
+| P4t1 | +0.036 / +0.041 / +0.045 (mean +0.041) | +0.013 | +0.005 | +0.015 |
+| A0c (lr0 0.01) | +0.027 / +0.010 / +0.015 (mean +0.017) | +0.019 | +0.022 | +0.016 |
+
+- Gap P4t1 − gap A0clr01, bus: d +0.037, t95 0.009 (df 3.1): Ours' bus gap is larger than low-lr FedAvg's.
+- Bus recall at conf 0.25, A0clr01 ideal / missing: 0.516 / 0.389, 0.520 / 0.372, 0.535 / 0.404 (3 of 3 seeds).
+
+**Reading (pre-registered in A11).**
+- The bus lead of Ours over A0clr01 in the missing scenario is now supported (3 seeds; with 2 seeds it was not).
+  The lead covers every class and is larger in the ideal scenario, so it is a general recipe gain, not a
+  missing-class-specific one.
+- Low-lr FedAvg loses no bus AP50 when bus is absent on 3 of 5 clients (+0.003 ± 0.003). H1 at the AP level is not
+  supported once lr is tuned; what remains is score compression at a fixed threshold (bus recall −0.13 at conf 0.25).
+- Ours does not shrink the missing-class gap; its gap is larger (+0.041 vs +0.003), because Ours gains more where
+  bus is present on all clients. Criterion §22.1 holds against FedAvg; the mechanism claim (missing-class
+  protection) is not supported.
