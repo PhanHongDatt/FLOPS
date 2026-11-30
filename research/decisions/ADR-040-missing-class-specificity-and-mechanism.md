@@ -515,3 +515,26 @@ Per-seed AP50, YOLO11m 960, from `artifacts/results/summary/round_metrics_all.cs
   from round 20, where the cosine schedule has annealed and the constant-lr arm has declined.
 - The pre-registered reading (mean of rounds 10/20) stands. The observation means the lead cannot yet be attributed
   to KD or RFS: the arm that isolates the schedule (FedAvg + cosine lr, no RFS, no KD) has not been run.
+
+## Addendum A12 2026-12-01: FedAvg with the cosine schedule only (before s44a/b run)
+
+The round 10 vs 20 observation leaves the schedule as a confound between `P4t1` and `A0clr01`. A12 adds the arm
+that isolates it.
+
+| Session | Arm | Scenario | Seed |
+|---|---|---|---|
+| s44a | `A0cLR` (`A0c` + cosine round lr 0.01 → 0.0005, no KD, no RFS) | `s5moto` | 42 |
+| s44b | `A0cLR` | `s5motopooled` | 42 |
+
+`A0cLR` = `A0c` + `lr_cosine` = `P4noKDt1` without RFS (tested in `tests/test_experiment_arms.py`).
+
+Reading rule, fixed before the runs (single seed, A6: differences above 0.03 only; mean of rounds 10/20; rounds 10
+and 20 also reported separately):
+- **Schedule effect:** `A0cLR` − `A0clr01` (seed 42) per class and mAP50, both scenarios.
+- **What the schedule leaves to KD + RFS:** `P4t1` − `A0cLR` (seed 42). If every difference is below 0.03, the
+  `P4t1` lead over `A0clr01` is attributed to the schedule; if above, to KD + RFS (split by `P4noKDt1` − `A0cLR`
+  = RFS on the schedule, and `P4t1` − `P4noKDt1` = KD, both already run).
+- **Missing-class gap:** bus gap of `A0cLR` (ideal − missing) against `A0clr01` (+0.001, seed 42) and `P4t1`
+  (+0.036, seed 42), descriptive.
+- Further seeds (123, 2024) only if a reading above lands within 0.01 of the 0.03 threshold; decided before
+  looking at per-class tables beyond that check. No other arm or lr value is added on these results.

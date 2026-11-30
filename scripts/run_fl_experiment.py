@@ -173,6 +173,8 @@ _ABLATIONS: dict[str, dict[str, object]] = {
     # ADR-040 A10: the reference baselines at the same lr0 x 0.1 as A0clr01
     "A1clr01":  {"algorithm": "ClassCountFedAvg", "mechanism": "none", "coco_head": True, "lr0_scale": 0.1},
     "FedProxclr01": {"algorithm": "FedProx",      "mechanism": "none", "coco_head": True, "lr0_scale": 0.1},
+    # ADR-040 A12: FedAvg with only the cosine round lr of P4t1 (no KD, no RFS) — isolates the schedule
+    "A0cLR":    {"algorithm": "FedAvg", "mechanism": "none", "coco_head": True, "lr_cosine": True},
 }
 
 # ADR-019, fixed before any run: cosine from lr0 to LR_MIN_FACTOR * lr0 over the run.
