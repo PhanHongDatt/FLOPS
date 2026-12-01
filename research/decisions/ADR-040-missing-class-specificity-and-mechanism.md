@@ -538,3 +538,41 @@ and 20 also reported separately):
   (+0.036, seed 42), descriptive.
 - Further seeds (123, 2024) only if a reading above lands within 0.01 of the 0.03 threshold; decided before
   looking at per-class tables beyond that check. No other arm or lr value is added on these results.
+
+## Result A12 (s44a, s44b, 2026-12-01)
+
+`A0cLR` (FedAvg + cosine round lr 0.01 → 0.0005, no KD, no RFS), YOLO11m 960, seed 42. s44a 5.20 h, s44b 5.53 h.
+AP50 mean of rounds 10/20 (round 10 → 20 in brackets).
+
+| Arm (seed 42) | Scenario | mAP50 | car | bus | truck | moto |
+|---|---|---|---|---|---|---|
+| A0clr01 | missing | 0.604 (0.615 → 0.593) | 0.793 | 0.569 | 0.579 | 0.475 |
+| **A0cLR** | missing | **0.569 (0.570 → 0.568)** | 0.791 | 0.542 | 0.554 | 0.390 |
+| P4noKDt1 | missing | 0.639 (0.621 → 0.656) | 0.821 | 0.611 | 0.639 | 0.483 |
+| P4t1 | missing | 0.642 (0.629 → 0.656) | 0.821 | 0.602 | 0.622 | 0.523 |
+| A0clr01 | ideal | 0.600 | 0.797 | 0.570 | 0.572 | 0.461 |
+| **A0cLR** | ideal | **0.567** | 0.793 | 0.541 | 0.559 | 0.376 |
+| P4t1 | ideal | 0.656 | 0.822 | 0.638 | 0.633 | 0.530 |
+
+Bus recall / precision at conf 0.25, round 20: missing 0.435 / 0.725, ideal 0.476 / 0.632.
+
+**Reading (rule fixed in A12, single seed, differences above 0.03).**
+- **Schedule effect, `A0cLR` − `A0clr01`:** missing mAP50 −0.035, moto −0.085 (both beyond 0.03, `A0cLR` lower);
+  bus −0.027, truck −0.025, car −0.002 (below). Ideal: mAP50 −0.033, moto −0.085. The cosine schedule from 0.01
+  is worse than a constant 0.001, and `A0cLR` is flat between rounds 10 and 20 (0.570 → 0.568).
+- **`P4t1` − `A0cLR`:** missing mAP50 +0.073, bus +0.060, truck +0.068, moto +0.133, car +0.030 (at the
+  threshold, not above). The `P4t1` lead over `A0clr01` is **not** attributed to the schedule.
+- **Split on the schedule:** RFS (`P4noKDt1` − `A0cLR`) missing mAP50 +0.070, bus +0.069, truck +0.085, moto +0.093;
+  KD (`P4t1` − `P4noKDt1`) +0.003, bus −0.009, moto +0.040. Within the recipe, RFS carries the gain; KD adds
+  motorcycle.
+- **Missing-class bus gap (descriptive):** `A0cLR` −0.001, `A0clr01` +0.001, `P4noKDt1` +0.019, `P4t1` +0.036.
+  The schedule does not open the gap; adding RFS and then KD widens it (each step below 0.03).
+- The round 10 → 20 rise of the cosine arms (observation after A11) needs RFS: `A0cLR` alone does not rise.
+
+**Caveat, not covered by the rule.** RFS raises each client's epoch from 3,000 to about 4,300–4,600 image
+draws, so `P4noKDt1` − `A0cLR` mixes resampling of rare-class images with about 1.5× more local steps. The rule
+attributes the difference to RFS as implemented; separating the two needs an equal-steps control (own addendum).
+
+**Further seeds.** Per A12, readings within 0.01 of the threshold trigger seeds 123 and 2024: `A0cLR` − `A0clr01`
+mAP50 (−0.035), bus (−0.027), truck (−0.025), and `P4t1` − `A0cLR` car (+0.030). Four runs (2 seeds × 2
+scenarios, about 22 GPU h) pending approval.
