@@ -43,7 +43,8 @@ logger = get_logger("mlops_registry")
 
 def _cmd_register(args: argparse.Namespace, policy) -> int:
     run_dir = args.run_dir.resolve()
-    card = build_model_card(run_dir, eval_data_yaml=args.eval_data_yaml, weights_override=args.weights)
+    card = build_model_card(run_dir, eval_data_yaml=args.eval_data_yaml, weights_override=args.weights,
+                            registry_id=args.registry_id)
     # Reopens the run's own MLflow run when it was tracked on this store; otherwise starts one.
     tracker = start_tracking(run_dir, args.experiment, args.mlflow_uri, run_name=run_dir.name,
                              tags={"source": "mlops_registry.register", "run_dir": run_dir.name},
@@ -89,6 +90,10 @@ def _cmd_check(args: argparse.Namespace, policy) -> int:
     client = _client(args.mlflow_uri)
     cand = client.get_model_version(policy.model_name, str(args.version))
     champ = current_champion(policy, client)
+    if champ is not None and str(champ.version) == str(args.version):
+        print(f"version {args.version}: ALREADY CHAMPION\n"
+              f"  [PASS] alias: version {args.version} has the {policy.champion_alias} alias")
+        return 0
     decision = decide_promotion(tags_to_card(cand.tags), tags_to_card(champ.tags) if champ else None, policy)
     print(f"version {args.version} vs champion {champ.version if champ else 'none'}: "
           f"{'PROMOTABLE' if decision.ok else 'REFUSED'}\n{decision.report()}")
@@ -124,6 +129,9 @@ def main(argv: list[str] | None = None) -> int:
                    help="global val data.yaml, to fingerprint the eval set of pre-ADR-031 runs")
     r.add_argument("--weights", default=None,
                    help="effective model weights (e.g. coco:yolo11s.pt) when the run has no eval_protocol.json")
+    r.add_argument("--registry-id", default=None,
+                   help="validate the archived run against its completed record in the canonical "
+                        "experiment registry and use that record's run_class")
 
     sub.add_parser("list", help="list registered versions")
     c = sub.add_parser("check", help="evaluate the promotion rule without changing anything")

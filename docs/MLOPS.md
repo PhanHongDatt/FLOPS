@@ -33,6 +33,8 @@ Add `--register-model` to an FL or centralized run to package and register it wh
 
 ```powershell
 python scripts/mlops_registry.py register --run-dir <RUN_DIR> --eval-data-yaml <YOLO_ROOT>/data.yaml --weights coco:yolo11m.pt
+# Historical Kaggle exports whose run_class disagrees with the completed experiment record:
+python scripts/mlops_registry.py register --run-dir <RUN_DIR> --registry-id <EXP-ID>
 python scripts/mlops_registry.py list
 python scripts/mlops_registry.py check --version 2
 python scripts/mlops_registry.py promote --version 2
@@ -40,6 +42,8 @@ python scripts/mlops_registry.py download --ref champion --dst artifacts/deploy/
 ```
 
 Promotion policy lives in `configs/mlops/registry.yaml`. By default it accepts only `main` runs, requires matching evaluation protocol, requires higher mAP50, and prohibits drops in target-class AP50. `--force-reason` records an explicit override and the failed checks on the model version. Promotion is not automatic in CI.
+
+For `--registry-id`, the CLI requires a completed entry in `research/experiment_registry/registry.yaml` and an exact run-name/ID/status/seed/partition match in `artifacts/results/summary/runs_summary.csv`. The model card and version tags retain both the registry classification and original exported classification for audit.
 
 The package contains `final_params.npz` and `model_meta.json`. Reconstruct it with `load_packaged_model` in a compatible environment that has Ultralytics installed.
 

@@ -21,6 +21,8 @@ EVAL_PROTOCOL_FILE = "eval_protocol.json"
 MODEL_META_FILE = "model_meta.json"
 FINAL_PARAMS = Path("checkpoint") / "final_params.npz"
 PACKAGE_FORMAT = "flops-npz-state-dict/v1"
+EXPERIMENT_REGISTRY = Path(__file__).resolve().parents[2] / "research" / "experiment_registry" / "registry.yaml"
+RUNS_SUMMARY = Path(__file__).resolve().parents[2] / "artifacts" / "results" / "summary" / "runs_summary.csv"
 
 # Keys that must match between two models before one may replace the other (registry policy
 # default; configs/mlops/registry.yaml). ``model_weights`` is recorded but not compared: it says
@@ -106,8 +108,54 @@ def _read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
+def _resolve_registry_class(run_dir: Path, registry_id: str, env: dict[str, Any],
+                            config: dict[str, Any]) -> tuple[str, str]:
+    """Resolve an archived run's class from the canonical registry after verifying its join.
+
+    Some Kaggle exports retained a `feasibility` CLI label although the completed experiment
+    was later recorded in the experiment registry as part of the approved main matrix. Require
+    an exact run-name/registry-ID join in the collected summary before honoring that record.
+    """
+    if not EXPERIMENT_REGISTRY.is_file() or not RUNS_SUMMARY.is_file():
+        raise FileNotFoundError("registry-backed run-class override needs the experiment registry "
+                                "and artifacts/results/summary/runs_summary.csv")
+    records = _read_yaml(EXPERIMENT_REGISTRY).get("experiments", [])
+    matches = [r for r in records if str(r.get("id")) == registry_id]
+    if len(matches) != 1:
+        raise ValueError(f"registry ID {registry_id!r} must match exactly one experiment")
+    record = matches[0]
+    if record.get("status") != "completed":
+        raise ValueError(f"registry ID {registry_id!r} is not completed")
+
+    with RUNS_SUMMARY.open("r", newline="", encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r.get("run") == run_dir.name]
+    if len(rows) != 1:
+        raise ValueError(f"run {run_dir.name!r} must match exactly one runs_summary.csv row")
+    row = rows[0]
+    if row.get("registry_id") != registry_id or row.get("registry_status") != "completed":
+        raise ValueError(f"run {run_dir.name!r} does not match completed registry ID {registry_id!r}")
+
+    recorded_seed = env.get("seed")
+    if recorded_seed is None or str(recorded_seed) != str(record.get("seed")):
+        raise ValueError(f"run seed {recorded_seed!r} does not match registry seed {record.get('seed')!r}")
+    partition_id = env.get("partition_id")
+    if partition_id and row.get("partition") != partition_id:
+        raise ValueError(f"run partition {partition_id!r} does not match collected summary "
+                         f"{row.get('partition')!r}")
+    if row.get("seed") != str(recorded_seed):
+        raise ValueError(f"run seed {recorded_seed!r} does not match collected summary seed "
+                         f"{row.get('seed')!r}")
+
+    source_class = str(env.get("run_class") or config.get("run_class") or "")
+    registry_class = str(record.get("run_class") or "")
+    if registry_class not in {"smoke", "feasibility", "main"}:
+        raise ValueError(f"registry ID {registry_id!r} has invalid run_class {registry_class!r}")
+    return registry_class, source_class
+
+
 def build_model_card(run_dir: Path, eval_data_yaml: Path | None = None,
-                     weights_override: str | None = None) -> dict[str, Any]:
+                     weights_override: str | None = None,
+                     registry_id: str | None = None) -> dict[str, Any]:
     """Collect everything the registry needs from a finished run directory.
 
     Raises FileNotFoundError when the run has no ``checkpoint/final_params.npz`` (an unfinished
@@ -120,6 +168,10 @@ def build_model_card(run_dir: Path, eval_data_yaml: Path | None = None,
         raise FileNotFoundError(f"{params} not found — only finished runs can be registered")
     config = _read_yaml(run_dir / "config.yaml")
     env = _read_json(run_dir / "environment.json")
+    run_class = str(env.get("run_class") or config.get("run_class") or "")
+    source_run_class = run_class
+    if registry_id:
+        run_class, source_run_class = _resolve_registry_class(run_dir, registry_id, env, config)
     protocol = _read_json(run_dir / EVAL_PROTOCOL_FILE)
     protocol_source = EVAL_PROTOCOL_FILE if protocol else "config.yaml"
     if not protocol:
@@ -146,7 +198,9 @@ def build_model_card(run_dir: Path, eval_data_yaml: Path | None = None,
         "format": PACKAGE_FORMAT,
         "run_name": run_dir.name,
         "exp_id": env.get("exp_id"),
-        "run_class": env.get("run_class") or config.get("run_class"),
+        "run_class": run_class,
+        "source_run_class": source_run_class,
+        "registry_id": registry_id,
         "seed": env.get("seed"),
         "partition_id": env.get("partition_id"),
         "git_commit": env.get("git_commit"),

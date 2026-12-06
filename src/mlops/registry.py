@@ -23,8 +23,9 @@ logger = logging.getLogger(__name__)
 
 POLICY_PATH = Path(__file__).resolve().parents[2] / "configs" / "mlops" / "registry.yaml"
 PACKAGE_ARTIFACT_PATH = "model"
-_IDENTITY_KEYS = ("run_name", "exp_id", "run_class", "seed", "partition_id", "git_commit",
-                  "params_sha256", "num_arrays", "format", "protocol_source")
+_IDENTITY_KEYS = ("run_name", "exp_id", "run_class", "source_run_class", "registry_id", "seed",
+                  "partition_id", "git_commit", "params_sha256", "num_arrays", "format",
+                  "protocol_source")
 
 
 @dataclass(frozen=True)
