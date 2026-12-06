@@ -55,7 +55,6 @@ print(f"GPU: {torch.cuda.get_device_name(0)} x{torch.cuda.device_count()}")
 # %%
 import os
 import threading
-import zipfile
 
 import yaml
 
@@ -99,20 +98,15 @@ HOLD_YAML.write_text(yaml.safe_dump({**data, "path": str(YOLO_ROOT), "val": f"im
 CKPTS = Path("/kaggle/input")
 
 
-def size_root(tag: str) -> Path:
-    """The y11m folder of the checkpoint dataset, whether Kaggle kept it as a folder or a zip."""
-    for d in CKPTS.glob(f"**/{tag}"):
-        if d.is_dir() and any(d.glob("**/environment.json")):
-            return d
-    for z in CKPTS.glob(f"**/{tag}.zip"):
-        dest = DATA_TMP / "ckpt" / tag
-        with zipfile.ZipFile(z) as f:
-            f.extractall(dest)
-        return dest
-    raise FileNotFoundError(f"no {tag} folder or zip under {CKPTS}")
+def ckpt_root() -> Path:
+    """The folder holding the run directories: Kaggle unpacked y11m.zip at the dataset root."""
+    roots = {e.parent.parent for e in CKPTS.glob("**/environment.json") if "m960_feasibility" in e.parent.name}
+    if len(roots) != 1:
+        raise FileNotFoundError(f"expected one checkpoint root under {CKPTS}, found {sorted(map(str, roots))}")
+    return roots.pop()
 
 
-Y11M = size_root("y11m")
+Y11M = ckpt_root()
 print("runs:", sorted(p.parent.name for p in Y11M.glob("**/environment.json")))
 AE, SS = str(REPO_ROOT / "scripts" / "analyze_errors.py"), str(REPO_ROOT / "scripts" / "eval_size_split.py")
 
