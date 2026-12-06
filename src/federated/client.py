@@ -120,7 +120,7 @@ class YOLOFlowerClient(fl.client.NumPyClient):
         if cfg.get("rfs_t"):                               # ADR-019 component ③
             from src.preservation.rfs import rfs_data_yaml
             data_yaml = rfs_data_yaml(data_yaml, self.run_dir / "clients" / self.client_id / f"rfs_round_{self._round}",
-                                      float(cfg["rfs_t"]), seed)
+                                      float(cfg["rfs_t"]), seed, uniform=bool(cfg.get("rfs_uniform")))
         extra: dict[str, Any] = {}
         if cfg.get("freeze_cls_head"):                     # ADR-020 N2: classifier stays at its initial values
             from src.model.yolo_wrapper import cls_head_freeze_list

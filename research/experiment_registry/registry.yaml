@@ -2144,3 +2144,73 @@ experiments:
   decision_rule: 'ADR-040 A12 (single seed: differences above 0.03; rounds 10 and 20 also separately)'
   note: 'defined 2026-12-01; estimated about 5.5 h. Pushed 2026-12-01 on goshihayashi at commit d7cab4f.'
   result: 'completed 2026-12-01, 5.53 h. AP50 mean r10/20: mAP50 0.567, bus 0.541, truck 0.559, motorcycle 0.376. Bus gap vs S44A -0.001. ADR-040 Result A12.'
+- id: EXP-2026-12-07-S45A-A0cLR-s5moto-y11m960-seed123
+  gate: 'ADR-040 A13'
+  scenario: S1b5-bus-allmoto-3k (missing), YOLO11m 960 px, 20 rounds, eval 10/20
+  method: A0cLR
+  run_class: main
+  status: planned
+  seed: 123
+  kaggle_kernel: goshihayashi/flops-s45a-a0clr-y11m-960-s5moto-s123
+  decision_rule: 'ADR-040 A13.1 (3 seeds with 42: Welch 95 % CI excludes 0)'
+  note: 'defined 2026-12-07; estimated about 5.5 h.'
+- id: EXP-2026-12-07-S45B-A0cLR-s5motopooled-y11m960-seed123
+  gate: 'ADR-040 A13'
+  scenario: S1b5-pooled-allmoto-3k (ideal), YOLO11m 960 px, 20 rounds, eval 10/20
+  method: A0cLR
+  run_class: main
+  status: planned
+  seed: 123
+  kaggle_kernel: goshihayashi/flops-s45b-a0clr-y11m-960-s5motopooled-s123
+  decision_rule: 'ADR-040 A13.1 (3 seeds with 42: Welch 95 % CI excludes 0)'
+  note: 'defined 2026-12-07; estimated about 5.5 h.'
+- id: EXP-2026-12-07-S45E-A0cLR-s5moto-y11m960-seed2024
+  gate: 'ADR-040 A13'
+  scenario: S1b5-bus-allmoto-3k (missing), YOLO11m 960 px, 20 rounds, eval 10/20
+  method: A0cLR
+  run_class: main
+  status: planned
+  seed: 2024
+  kaggle_kernel: goshihayashi/flops-s45e-a0clr-y11m-960-s5moto-s2024
+  decision_rule: 'ADR-040 A13.1 (3 seeds with 42: Welch 95 % CI excludes 0)'
+  note: 'defined 2026-12-07; estimated about 5.5 h.'
+- id: EXP-2026-12-07-S45F-A0cLR-s5motopooled-y11m960-seed2024
+  gate: 'ADR-040 A13'
+  scenario: S1b5-pooled-allmoto-3k (ideal), YOLO11m 960 px, 20 rounds, eval 10/20
+  method: A0cLR
+  run_class: main
+  status: planned
+  seed: 2024
+  kaggle_kernel: goshihayashi/flops-s45f-a0clr-y11m-960-s5motopooled-s2024
+  decision_rule: 'ADR-040 A13.1 (3 seeds with 42: Welch 95 % CI excludes 0)'
+  note: 'defined 2026-12-07; estimated about 5.5 h.'
+- id: EXP-2026-12-07-S45C-A0cLRu1-s5moto-y11m960-seed42
+  gate: 'ADR-040 A13'
+  scenario: S1b5-bus-allmoto-3k (missing), YOLO11m 960 px, 20 rounds, eval 10/20
+  method: A0cLRu1
+  run_class: main
+  status: planned
+  seed: 42
+  kaggle_kernel: phdatt/flops-s45c-a0clru1-y11m-960-s5moto-s42
+  decision_rule: 'ADR-040 A13.2 (single seed: P4noKDt1 - A0cLRu1 above 0.03 on mAP50 or bus -> resampling; draws within 2 %)'
+  note: 'defined 2026-12-07; estimated about 7.5-8 h.'
+- id: EXP-2026-12-07-S45D-A0cLRu1-s5motopooled-y11m960-seed42
+  gate: 'ADR-040 A13'
+  scenario: S1b5-pooled-allmoto-3k (ideal), YOLO11m 960 px, 20 rounds, eval 10/20
+  method: A0cLRu1
+  run_class: main
+  status: planned
+  seed: 42
+  kaggle_kernel: phdatt/flops-s45d-a0clru1-y11m-960-s5motopooled-s42
+  decision_rule: 'ADR-040 A13.2 (single seed: P4noKDt1 - A0cLRu1 above 0.03 on mAP50 or bus -> resampling; draws within 2 %)'
+  note: 'defined 2026-12-07; estimated about 7.5-8 h.'
+- id: EXP-2026-12-07-S45G-holdout-eval-y11m960
+  gate: 'ADR-040 A13'
+  scenario: 'holdout bdd_train_holdout_v1 (8,000 unused train images) + val; checkpoints of A0c, A0clr01, P4t1, 3 seeds x missing / ideal'
+  method: evaluation only (eval_size_split, analyze_errors)
+  run_class: feasibility
+  status: planned
+  seed: none
+  kaggle_kernel: phdatt/flops-s45g-holdout-eval
+  decision_rule: 'ADR-040 A13.3 (holds / weakened / not reproduced) and A13.4 (descriptive)'
+  note: 'defined 2026-12-07; estimated about 5 h on two T4. Dataset phdatt/flops-ckpt-holdout.'

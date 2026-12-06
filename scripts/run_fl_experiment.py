@@ -175,6 +175,9 @@ _ABLATIONS: dict[str, dict[str, object]] = {
     "FedProxclr01": {"algorithm": "FedProx",      "mechanism": "none", "coco_head": True, "lr0_scale": 0.1},
     # ADR-040 A12: FedAvg with only the cosine round lr of P4t1 (no KD, no RFS) — isolates the schedule
     "A0cLR":    {"algorithm": "FedAvg", "mechanism": "none", "coco_head": True, "lr_cosine": True},
+    # ADR-040 A13: equal-steps control for RFS, = P4noKDt1 with every image at the client's mean repeat factor
+    "A0cLRu1":  {"algorithm": "FedAvg", "mechanism": "none", "coco_head": True, "lr_cosine": True, "rfs_t": 1.0,
+                 "rfs_uniform": True},
 }
 
 # ADR-019, fixed before any run: cosine from lr0 to LR_MIN_FACTOR * lr0 over the run.
@@ -481,6 +484,8 @@ def main() -> None:
                                        "lr_min": float(train_config["lr0"]) * LR_MIN_FACTOR}
     if preset.get("rfs_t"):
         train_config["rfs_t"] = float(preset["rfs_t"])
+    if preset.get("rfs_uniform"):
+        train_config["rfs_uniform"] = True
     if preset.get("freeze_cls_head"):
         train_config["freeze_cls_head"] = True
     if preset.get("teacher_from_init"):

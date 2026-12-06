@@ -16,6 +16,9 @@ rounding, seeded per client and round, as Detectron2's RepeatFactorTrainingSampl
 repeated line is a repeated training sample. Loss and labels are untouched — unlike A2b/A6, the negative
 signal of every image is kept; rare images are simply seen more often. Frequencies are computed from the
 client's OWN images only: nothing is shared.
+
+[ENGINEERING] ``uniform=True`` (ADR-040 A13, equal-steps control): every image gets the client's MEAN r(I),
+so the expected number of draws per round equals RFS's while no class is favoured.
 """
 from __future__ import annotations
 
@@ -54,6 +57,14 @@ def repeat_factors(classes_per_image: Sequence[set[int]], t: float) -> list[floa
     return [max((rep[c] for c in cls), default=1.0) for cls in classes_per_image]
 
 
+def uniform_factors(factors: Sequence[float]) -> list[float]:
+    """The mean of ``factors`` for every image: RFS's expected epoch length without class preference."""
+    if not factors:
+        return []
+    mean = sum(factors) / len(factors)
+    return [mean] * len(factors)
+
+
 def resample(images: Sequence[str], factors: Sequence[float], seed: int) -> list[str]:
     rng = random.Random(seed)
     out: list[str] = []
@@ -64,8 +75,8 @@ def resample(images: Sequence[str], factors: Sequence[float], seed: int) -> list
     return out
 
 
-def rfs_data_yaml(data_yaml: Path, out_dir: Path, t: float, seed: int) -> Path:
-    """Copy of ``data_yaml`` whose ``train`` image list is repeat-factor resampled."""
+def rfs_data_yaml(data_yaml: Path, out_dir: Path, t: float, seed: int, uniform: bool = False) -> Path:
+    """Copy of ``data_yaml`` whose ``train`` image list is repeat-factor resampled (``uniform``: mean factor)."""
     data_yaml = Path(data_yaml)
     data = yaml.safe_load(data_yaml.read_text(encoding="utf-8"))
     root = Path(data.get("path") or data_yaml.parent)
@@ -75,6 +86,8 @@ def rfs_data_yaml(data_yaml: Path, out_dir: Path, t: float, seed: int) -> Path:
         raise ValueError(f"{data_yaml}: RFS needs an image-list train entry, got {train}")
     images = [ln.strip() for ln in train.read_text(encoding="utf-8").splitlines() if ln.strip()]
     factors = repeat_factors([image_classes(im) for im in images], t)
+    if uniform:
+        factors = uniform_factors(factors)
     picked = resample(images, factors, seed)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -576,3 +576,57 @@ attributes the difference to RFS as implemented; separating the two needs an equ
 **Further seeds.** Per A12, readings within 0.01 of the threshold trigger seeds 123 and 2024: `A0cLR` − `A0clr01`
 mAP50 (−0.035), bus (−0.027), truck (−0.025), and `P4t1` − `A0cLR` car (+0.030). Four runs (2 seeds × 2
 scenarios, about 22 GPU h) pending approval.
+
+## Addendum A13 (2026-12-07): further A12 seeds, equal-steps RFS control, untouched test set
+
+Fixed before any of these runs starts. Approved by the user on 2026-12-07 for this week's quota.
+
+| Session | Owner | Run | Scenario | Seed |
+|---|---|---|---|---|
+| s45a / s45b | goshihayashi | `A0cLR` | `s5moto` / `s5motopooled` | 123 |
+| s45e / s45f | goshihayashi | `A0cLR` | `s5moto` / `s5motopooled` | 2024 |
+| s45c / s45d | phdatt | `A0cLRu1` (new) | `s5moto` / `s5motopooled` | 42 |
+| s45g | phdatt | evaluation only (no training) | holdout + val | - |
+
+**1. A12 further seeds.** With seeds 42/123/2024, `A0cLR` − `A0clr01` and `P4t1` − `A0cLR` are read with the
+3-seed rule (Welch 95 % CI of the difference, mean of rounds 10/20, mAP50 and per class, both scenarios). A
+reading is supported when the CI excludes 0. All four A12 near-threshold readings are reported whatever the
+outcome; no other arm is added on these results.
+
+**2. Equal-steps control `A0cLRu1`.** `A0cLRu1` = `P4noKDt1` with every image of a client at the client's mean
+repeat factor (`src/preservation/rfs.py`, `uniform=True`): the same expected draws per round as RFS t = 1.0, no
+class preference. Single seed (42), A6 rule (differences above 0.03), mean of rounds 10/20.
+- Steps effect: `A0cLRu1` − `A0cLR`. Class-resampling effect: `P4noKDt1` − `A0cLRu1`.
+- If `P4noKDt1` − `A0cLRu1` is at most 0.03 on mAP50 and on bus (missing scenario), the RFS gain of Result A12
+  is attributed to the extra local steps; above 0.03 on either, to the resampling of rare-class images.
+  Truck and motorcycle are reported, not decisive.
+- Check before reading: the draws per client and round of `A0cLRu1` are within 2 % of `P4noKDt1`
+  (`clients/*/rfs_round_*` lists). If not, the run is reported as `failed-valid` for this question.
+- Bus gap (ideal − missing) of `A0cLRu1`, descriptive.
+
+**3. Untouched test set (H).** Every configuration was chosen on the full val split, so a split of val cannot
+remove that selection. `configs/holdout/bdd_train_holdout_v1.txt` (`scripts/make_holdout.py`, seed 2026,
+list sha12 `e370f89f30b3`): 8,000 train images that hold a target class and lie outside every YOLO11-era
+partition manifest (`s0_iid_seed42`, used only by YOLOv8n G3/G4 runs, is not excluded; it deals out the whole
+split). Boxes from the release labels: car 83,191, bus 1,230, truck 3,486, motorcycle 0 (every train motorcycle
+image is in the allmoto partitions, ADR-023). Kaggle reads `det_20` labels; the notebook stores the list of
+images actually linked.
+- Evaluated: `A0c`, `A0clr01`, `P4t1`, 3 seeds × missing / ideal, rounds 10 and 20, the val protocol
+  (`eval_size_split.py`, conf 0.001, multi-label NMS, 960 px), per-detection dumps kept.
+- Metrics: AP50 car / bus / truck and their mean (mAP50-3), mean of rounds 10/20. Motorcycle is absent.
+- Primary readings (3 seeds, Welch 95 % CI): (a) `P4t1` − `A0clr01`, missing scenario, mAP50-3 and bus;
+  (b) the bus specificity of `P4t1` and `A0clr01` against car (truck is itself missing on C3, motorcycle absent).
+- A val claim **holds** when the holdout difference has the same sign and its CI excludes 0, is **weakened** when
+  the sign agrees but the CI includes 0, and is **not reproduced** when the sign reverses. The val − holdout
+  difference of each reading is reported as the size of the selection effect, with the caveat that the holdout
+  is drawn from train, not from val.
+- The holdout is evaluated once. No configuration, threshold or round is chosen on it.
+
+**4. `A0clr01` diagnostics on val.** Round-20 PR dumps and D1 (multi-label, conf 0.25) for `A0clr01`, 3 seeds ×
+2 scenarios, so the mechanism table (recall at precision ≥ 0.7, oracle F1 and threshold, lost bus TP) is
+repeated on the tuned FedAvg. Descriptive, as for `A0c`; no decision rule.
+
+**Budget.** `A0cLR` about 5.4 h per run (4 runs, about 22 h, goshihayashi). `A0cLRu1` about 7.5–8 h per run
+(same draws as `P4noKDt1`, 7.3 / 8.2 h; 2 runs, about 16 h, phdatt). s45g about 5 h on two T4 (36 holdout
+evaluations of 8,000 images, 6 val dumps, 6 D1). Checkpoints: private dataset `phdatt/flops-ckpt-holdout`
+(18 runs, rounds 10 and 20, 2.8 GB).
