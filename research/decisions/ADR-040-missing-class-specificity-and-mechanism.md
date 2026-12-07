@@ -674,5 +674,9 @@ Score compression is still present at lr 0.001 but about half as large: the orac
 instead of 0.40, and the TP lost at 0.25 halves. The confusion split (share going to car) needs the D1 rerun.
 
 **1. A12 further seeds, interim.** s45a (`A0cLR`, missing, seed 123, 5.27 h): mAP50 0.576, car 0.791, bus 0.554,
-truck 0.554, motorcycle 0.407 (seed 42: 0.569 / 0.542 / 0.554 / 0.390). Read with the 3-seed rule once s45b,
-s45e, s45f complete.
+truck 0.554, motorcycle 0.407 (seed 42: 0.569 / 0.542 / 0.554 / 0.390). s45b (`A0cLR`, ideal, seed 123): mAP50
+0.571, car 0.794, bus 0.548, truck 0.557, motorcycle 0.385. Seed 123 repeats seed 42 on every reading (per seed
+42 / 123): `A0cLR` − `A0clr01` mAP50 −0.035 / −0.025 (missing), −0.032 / −0.026 (ideal), motorcycle −0.086 / −0.070
+and −0.085 / −0.076, bus −0.027 / −0.005 and −0.029 / −0.014; `P4t1` − `A0cLR` mAP50 +0.073 / +0.066 (missing),
++0.089 / +0.085 (ideal), bus +0.060 / +0.047 and +0.096 / +0.094. `A0cLR` bus gap ideal − missing −0.001 / −0.006.
+Read with the 3-seed rule once s45e, s45f complete.
