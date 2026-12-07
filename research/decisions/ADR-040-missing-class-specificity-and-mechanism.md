@@ -706,3 +706,33 @@ At equal draws, `P4t1` − `A0cLRu1` is +0.015 mAP50, bus +0.011, motorcycle +0.
 +0.038 / +0.033 for `P4t1` − `A0clr01` on val. Most of the recipe's lead over tuned FedAvg is therefore a compute
 difference; the part that survives equal steps is mainly motorcycle (KD, Result A12). `A0clr01` at 1.45× steps
 was not run. The ideal-scenario half (s45d) is pending.
+
+**2. Equal-steps control, ideal scenario (s45d, `A0cLRu1`, seed 42, 7.5 h).** Draws check passed (−0.9 % /
++1.5 % per client-round; total 482,679 vs 482,575).
+
+| Ideal, seed 42 | mAP50 | car | bus | truck | motorcycle |
+|---|---|---|---|---|---|
+| `A0cLR` | 0.567 | 0.793 | 0.541 | 0.560 | 0.376 |
+| `A0cLRu1` | 0.638 | 0.823 | 0.622 | 0.639 | 0.468 |
+| `P4noKDt1` | 0.641 | 0.824 | 0.630 | 0.640 | 0.469 |
+| `P4t1` | 0.656 | 0.822 | 0.638 | 0.633 | 0.530 |
+| Steps effect `A0cLRu1` − `A0cLR` | +0.071 | +0.030 | +0.081 | +0.080 | +0.092 |
+| Resampling effect `P4noKDt1` − `A0cLRu1` | +0.003 | +0.001 | +0.008 | +0.001 | +0.001 |
+
+With bus on every client, class resampling adds nothing beyond the extra steps. At equal draws `P4t1` −
+`A0cLRu1` is +0.018 mAP50, bus +0.016, motorcycle +0.062 (missing: +0.015 / +0.011 / +0.050).
+
+Bus gap ideal − missing (descriptive, seed 42; car gap +0.001 to +0.004 for every arm):
+
+| Arm | bus gap | bus − car specificity |
+|---|---|---|
+| `A0clr01` | +0.001 | −0.003 |
+| `A0cLR` | −0.001 | −0.004 |
+| `A0cLRu1` | +0.031 | +0.028 |
+| `P4noKDt1` | +0.019 | +0.016 |
+| `P4t1` | +0.036 | +0.034 |
+
+Reading: the wider bus gap of the recipe (Result A13 part 1) appears with the extra local steps; FedAvg at the
+same steps shows it (+0.031) while FedAvg at fewer steps does not. Class resampling narrows it by 0.012
+(resampling effect on bus +0.020 missing vs +0.008 ideal), KD widens it again. Single seed, below the A6
+threshold; not a claim. A13.2 closes with the attribution of Result A13 part 2: the RFS gain is a steps effect.
