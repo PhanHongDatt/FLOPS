@@ -81,6 +81,7 @@ def _build_centralized_evaluate_fn(
     keep_last_checkpoints: int = 2,
     prune_client_weights: bool = True,
     tracker: Any = None,
+    finalize_only: bool = False,
 ) -> Callable[[int, NDArrays, dict[str, Scalar]], Optional[tuple[float, dict[str, Scalar]]]]:
     """Build a Flower centralized evaluate_fn that runs per-class eval on the
     global val set after each round and persists per_class_metrics.csv +
@@ -124,7 +125,7 @@ def _build_centralized_evaluate_fn(
         # resumed run would re-append a duplicate row for its offset round.
         is_initial_eval = server_round == 0
 
-        if not is_initial_eval:
+        if not is_initial_eval and not finalize_only:
             # Checkpoint BEFORE evaluating: if evaluation OOMs or the Kaggle
             # session dies mid-eval, the aggregated parameters for this round are
             # already on disk and the run resumes from here instead of redoing it.
@@ -176,7 +177,7 @@ def _build_centralized_evaluate_fn(
         # loaded, i.e. a round already present in the CSV — skip it rather than
         # writing a duplicate row. On a fresh run round 0 is genuinely useful:
         # it is the global model's per-class AP before any federated training.
-        if not (is_initial_eval and round_offset > 0):
+        if not finalize_only and not (is_initial_eval and round_offset > 0):
             _append_round_row(
                 run_dir / "round_metrics.csv",
                 {"round": abs_round, **{k: float(v) for k, v in metrics.items()}},
@@ -304,10 +305,40 @@ def run_fl_server(
                 "restart from round 1 and overwrite existing round metrics."
             )
         if done_round >= total_rounds:
-            logger.info(
-                "Run already completed %d/%d rounds — nothing to do.",
-                done_round, total_rounds,
+            ckpt_dir = run_dir / "checkpoint"
+            final_artifacts = (
+                run_dir / "per_class_metrics.csv",
+                run_dir / "metrics.csv",
+                ckpt_dir / "final_params.npz",
             )
+            if not all(path.is_file() for path in final_artifacts):
+                if global_data_yaml is None or eval_config is None:
+                    logger.warning(
+                        "Final artifacts are missing, but centralized evaluation is not configured; "
+                        "cannot finalize the completed run."
+                    )
+                    return
+                evaluate_fn = _build_centralized_evaluate_fn(
+                    global_data_yaml=global_data_yaml,
+                    eval_config=eval_config,
+                    run_dir=run_dir,
+                    num_rounds=done_round,
+                    weights=str(eval_config.get("weights", "yolov8n.pt")),
+                    keep_last_checkpoints=int(fl_config.get("keep_last_checkpoints", 2)),
+                    prune_client_weights=False,
+                    finalize_only=True,
+                )
+                evaluate_fn(
+                    done_round,
+                    load_global_checkpoint(ckpt_path),
+                    {},
+                )
+                logger.info("Finalized missing artifacts for completed run at round %d.", done_round)
+            else:
+                logger.info(
+                    "Run already completed %d/%d rounds with final artifacts present — nothing to do.",
+                    done_round, total_rounds,
+                )
             return
         round_offset = done_round
         initial_params = load_global_checkpoint(ckpt_path)
