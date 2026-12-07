@@ -680,3 +680,29 @@ truck 0.554, motorcycle 0.407 (seed 42: 0.569 / 0.542 / 0.554 / 0.390). s45b (`A
 and −0.085 / −0.076, bus −0.027 / −0.005 and −0.029 / −0.014; `P4t1` − `A0cLR` mAP50 +0.073 / +0.066 (missing),
 +0.089 / +0.085 (ideal), bus +0.060 / +0.047 and +0.096 / +0.094. `A0cLR` bus gap ideal − missing −0.001 / −0.006.
 Read with the 3-seed rule once s45e, s45f complete.
+
+## Result A13 part 2 (s45c; 2026-12-07)
+
+**2. Equal-steps control, missing scenario (s45c, `A0cLRu1`, seed 42, 7.4 h).** Check passed: over the 100
+client-rounds the draws of `A0cLRu1` are within −1.6 % / +1.3 % of `P4noKDt1` (total 439,379 vs 439,104, about
+4,400 per client and round from 3,000 images); at most 2 copies of an image instead of 3. AP50 mean of rounds 10/20.
+
+| Missing, seed 42 | mAP50 | car | bus | truck | motorcycle |
+|---|---|---|---|---|---|
+| `A0cLR` | 0.569 | 0.791 | 0.542 | 0.554 | 0.390 |
+| `A0cLRu1` | 0.627 | 0.821 | 0.591 | 0.622 | 0.473 |
+| `P4noKDt1` | 0.639 | 0.821 | 0.612 | 0.639 | 0.483 |
+| `P4t1` | 0.642 | 0.821 | 0.602 | 0.622 | 0.523 |
+| Steps effect `A0cLRu1` − `A0cLR` | +0.058 | +0.030 | +0.049 | +0.068 | +0.083 |
+| Resampling effect `P4noKDt1` − `A0cLRu1` | +0.012 | +0.000 | +0.020 | +0.017 | +0.010 |
+
+Rule A13.2: `P4noKDt1` − `A0cLRu1` is +0.012 on mAP50 and +0.020 on bus, both at most 0.03. The RFS gain of
+Result A12 is attributed to the extra local steps (about 84 % of `P4noKDt1` − `A0cLR` on mAP50, 71 % on bus),
+not to the preference for rare-class images. Single seed; the resampling effect is positive on every class but
+below the A6 threshold.
+
+Consequence for the comparison with tuned FedAvg: `P4t1` trains about 1.45× the images per round of `A0clr01`.
+At equal draws, `P4t1` − `A0cLRu1` is +0.015 mAP50, bus +0.011, motorcycle +0.050 (single seed), against
++0.038 / +0.033 for `P4t1` − `A0clr01` on val. Most of the recipe's lead over tuned FedAvg is therefore a compute
+difference; the part that survives equal steps is mainly motorcycle (KD, Result A12). `A0clr01` at 1.45× steps
+was not run. The ideal-scenario half (s45d) is pending.
