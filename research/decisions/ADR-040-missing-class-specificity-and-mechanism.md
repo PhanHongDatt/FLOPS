@@ -630,3 +630,49 @@ repeated on the tuned FedAvg. Descriptive, as for `A0c`; no decision rule.
 (same draws as `P4noKDt1`, 7.3 / 8.2 h; 2 runs, about 16 h, phdatt). s45g about 5 h on two T4 (36 holdout
 evaluations of 8,000 images, 6 val dumps, 6 D1). Checkpoints: private dataset `phdatt/flops-ckpt-holdout`
 (18 runs, rounds 10 and 20, 2.8 GB).
+
+## Result A13 part 1 (s45g, s45a; 2026-12-07)
+
+**3. Untouched test set (s45g, 4.5 h on two T4).** All 8,000 holdout images linked on Kaggle (`det_20` labels;
+car 83,191, bus 1,230, truck 3,486, motorcycle 0 boxes). AP50 mean of rounds 10/20, 3 seeds, Welch 95 % CI.
+
+| Reading | val | holdout | Rule A13.3 |
+|---|---|---|---|
+| `P4t1` − `A0clr01`, missing, mAP50-3 | +0.036 [+0.031, +0.041] | +0.042 [+0.039, +0.045] | holds |
+| `P4t1` − `A0clr01`, missing, bus | +0.035 [+0.023, +0.048] | +0.037 [+0.029, +0.045] | holds |
+| `P4t1` − `A0clr01`, missing, car / truck | +0.029 / +0.043 | +0.030 / +0.060 | holds |
+| `P4t1` − `A0clr01`, ideal, mAP50-3 / bus | +0.055 / +0.073 | +0.051 / +0.058 | holds |
+| `P4t1` bus specificity vs car | +0.039 [+0.033, +0.046] | +0.039 [+0.033, +0.046] | holds |
+| `A0clr01` bus specificity vs car | −0.001 [−0.013, +0.011] | +0.015 [+0.005, +0.024] | val null not reproduced |
+| `A0c` bus specificity vs car (reference) | +0.012 [−0.009, +0.033] | +0.016 [+0.011, +0.021] | sign agrees, CI now above 0 |
+
+Holdout AP50 is 0.00–0.03 below val for every arm (car 0.012 lower throughout), so the holdout is slightly harder
+but ranks the arms the same way. Selection effect: the `P4t1` lead over `A0clr01` is not smaller on the holdout
+(mAP50-3 +0.042 vs +0.036); no sign that choosing the recipe on val inflated it. The `P4t1` − `A0c` readings also
+hold on every class and scenario (missing mAP50-3 +0.089, bus +0.113).
+
+Reading of (b): on the holdout, FedAvg at both lr shows a small bus-specific drop against car (+0.015 / +0.016,
+CI above 0), about 40 % of `P4t1`'s +0.039. On val the same comparison against car was +0.012 (`A0c`) and
+−0.001 (`A0clr01`) with CIs across 0. The val statement "FedAvg AP50 specificity is inconclusive" therefore
+stands for val only; on unseen data a small specific drop appears for FedAvg. Caveats: car is the only control
+(motorcycle absent, truck itself missing on C3); the CIs measure training noise across seeds, not image sampling;
+1,230 bus boxes.
+
+**4. `A0clr01` diagnostics on val (round 20, 3 seeds; range over seeds).** D1 failed technically (the runner's
+link root holds directory symlinks that `analyze_errors.find_runs` does not walk; "no run with checkpoint");
+the dumps completed.
+
+| Bus, val, round 20 | `A0c` ideal → missing | `A0clr01` ideal → missing |
+|---|---|---|
+| Recall at precision ≥ 0.7 | 0.41–0.42 → 0.37–0.39 | 0.47–0.48 → 0.44–0.46 |
+| Oracle best F1 | 0.52–0.54 → 0.51–0.52 | 0.56–0.57 → 0.54–0.56 |
+| Oracle threshold | 0.38–0.50 → 0.02–0.06 | 0.44–0.53 → 0.13–0.20 |
+| Recall at conf 0.25 | 0.51–0.53 → 0.20–0.24 | 0.54–0.57 → 0.40–0.44 |
+| Bus TP lost at conf 0.25 | 442–527 | 198–229 |
+
+Score compression is still present at lr 0.001 but about half as large: the oracle threshold falls by about 0.33
+instead of 0.40, and the TP lost at 0.25 halves. The confusion split (share going to car) needs the D1 rerun.
+
+**1. A12 further seeds, interim.** s45a (`A0cLR`, missing, seed 123, 5.27 h): mAP50 0.576, car 0.791, bus 0.554,
+truck 0.554, motorcycle 0.407 (seed 42: 0.569 / 0.542 / 0.554 / 0.390). Read with the 3-seed rule once s45b,
+s45e, s45f complete.
