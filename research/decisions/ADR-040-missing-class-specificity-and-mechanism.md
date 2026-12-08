@@ -736,3 +736,27 @@ Reading: the wider bus gap of the recipe (Result A13 part 1) appears with the ex
 same steps shows it (+0.031) while FedAvg at fewer steps does not. Class resampling narrows it by 0.012
 (resampling effect on bus +0.020 missing vs +0.008 ideal), KD widens it again. Single seed, below the A6
 threshold; not a claim. A13.2 closes with the attribution of Result A13 part 2: the RFS gain is a steps effect.
+
+## Result A13 part 3 (s45e; s45f cancelled; 2026-12-08)
+
+s45e (`A0cLR`, missing, seed 2024, 5.47 h): mAP50 0.568, car 0.792, bus 0.540, truck 0.549, motorcycle 0.389.
+s45f (ideal, seed 2024) was cancelled on Kaggle while still queued and never started; the ideal readings use
+`A0cLR` seeds 42/123 (Welch with n = 2 against 3).
+
+**1. A12 further seeds (3-seed rule; ideal n = 2 for `A0cLR`).** AP50 mean of rounds 10/20, Welch 95 % CI.
+
+| Reading | missing (3 v 3) | ideal (2 v 3 / 3 v 2) |
+|---|---|---|
+| `A0cLR` − `A0clr01`, mAP50 | −0.032 [−0.043, −0.021] | −0.028 [−0.037, −0.019] |
+| `A0cLR` − `A0clr01`, bus | −0.020 [−0.036, −0.004] | −0.024 [−0.040, −0.008] |
+| `A0cLR` − `A0clr01`, truck | −0.027 [−0.033, −0.021] | −0.009 [−0.019, +0.000] |
+| `A0cLR` − `A0clr01`, motorcycle | −0.079 [−0.101, −0.057] | −0.077 [−0.100, −0.053] |
+| `P4t1` − `A0cLR`, car | +0.030 [+0.029, +0.031] | +0.029 [+0.026, +0.032] |
+| `P4t1` − `A0cLR`, mAP50 | +0.072 [+0.060, +0.083] | +0.088 [+0.080, +0.097] |
+| `P4t1` − `A0cLR`, bus | +0.055 [+0.037, +0.073] | +0.097 [+0.076, +0.117] |
+
+All four near-threshold readings of A12 are supported (CI excludes 0) except ideal truck, whose CI reaches 0.
+The cosine schedule from 0.01 alone is worse than a constant 0.001 on every class but car, and the recipe's lead
+over `A0cLR` is not a seed artifact. With Result A13 part 2 the decomposition of `P4t1` − `A0clr01` (missing,
+seed 42, +0.038 mAP50) reads: schedule −0.035, extra local steps at the same draws as RFS +0.058, class
+resampling +0.012, KD +0.003 (motorcycle +0.040). A13 is complete.
